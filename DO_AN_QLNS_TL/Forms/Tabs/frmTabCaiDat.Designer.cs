@@ -55,6 +55,7 @@
             lblCaiDatFontThem.Name = "lblCaiDatFontThem";
             lblCaiDatFontThem.Size = new Size(193, 23);
             lblCaiDatFontThem.TabIndex = 3;
+            lblCaiDatFontThem.Tag = "lbNavy";
             lblCaiDatFontThem.Text = "Cài Đặt Font Và Theme";
             lblCaiDatFontThem.TextAlign = ContentAlignment.MiddleCenter;
             // 

@@ -183,6 +183,14 @@ namespace DO_AN_QLNS_TL.Forms
                 {
                     id = Convert.ToInt32(dgvHienThi.CurrentRow.Cells["ChuyenNganhID"].Value.ToString());
                     ChuyenNganh cn = context.ChuyenNganh.Find(id);
+
+                    var checkCN = context.TrinhDoHocVan.Count(nv => nv.ChuyenNganhID == id);
+                    if(checkCN > 0)
+                    {
+                        MessageBox.Show("Không thể xóa chuyên ngành này vì đang có nhân viên liên quan!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
+
                     if (cn != null)
                     {
                         context.ChuyenNganh.Remove(cn);

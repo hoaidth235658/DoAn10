@@ -295,6 +295,7 @@
             groupBox8.Size = new Size(257, 70);
             groupBox8.TabIndex = 12;
             groupBox8.TabStop = false;
+            groupBox8.Tag = "theme";
             groupBox8.Text = "Số người phụ thuộc";
             // 
             // chkSoNguoiPhuThuocItNhat
@@ -322,6 +323,7 @@
             groupBox4.Size = new Size(257, 70);
             groupBox4.TabIndex = 12;
             groupBox4.TabStop = false;
+            groupBox4.Tag = "theme";
             groupBox4.Text = "Số lượng hợp đồng đã ký";
             // 
             // chkSoHopDongDaKyItNhat
@@ -349,6 +351,7 @@
             groupBox3.Size = new Size(257, 70);
             groupBox3.TabIndex = 12;
             groupBox3.TabStop = false;
+            groupBox3.Tag = "theme";
             groupBox3.Text = "Lương theo hợp đồng";
             // 
             // chkLuongTheoHopDongThapNhat

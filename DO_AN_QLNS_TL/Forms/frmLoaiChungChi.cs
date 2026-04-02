@@ -190,6 +190,14 @@ namespace DO_AN_QLNS_TL.Forms
                 if (MessageBox.Show("Bạn có chắc chắn muốn xóa loại chứng chỉ " + txtTenLoaiChungChi.Text + " không?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     id = Convert.ToInt32(dgvHienThi.CurrentRow.Cells["LoaiChungChiID"].Value.ToString());
+
+                    var nhanVienLienQuan = context.ChungChi.Count(cc => cc.LoaiChungChiID == id);
+                    if (nhanVienLienQuan != null)
+                    {
+                        MessageBox.Show("Không thể xóa loại chứng chỉ này vì đang có "+ nhanVienLienQuan.ToString() + " nhân viên liên quan!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
+
                     LoaiChungChi lcc = context.LoaiChungChi.Find(id);
                     if (lcc != null)
                     {

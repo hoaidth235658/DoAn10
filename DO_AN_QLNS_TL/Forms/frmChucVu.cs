@@ -210,6 +210,13 @@ namespace DO_AN_QLNS_TL.Forms
                         MessageBox.Show("Chức vụ Trưởng phòng không thể xóa!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         return;
                     }
+                    var cvCheck = context.NhanVien.Count(x => x.ChucVuID == id);
+                    if(cvCheck > 0 )
+                    {
+                        MessageBox.Show("Không thể xóa chức vụ này vì đang có "+ cvCheck.ToString() +" nhân viên sử dụng chức vụ này!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }    
+
                     id = Convert.ToInt32(dgvHienThi.CurrentRow.Cells["ChucVuID"].Value.ToString());
                     ChucVu cv = context.ChucVu.Find(id);
                     if (cv != null)

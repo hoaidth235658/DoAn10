@@ -181,6 +181,14 @@ namespace DO_AN_QLNS_TL.Forms
                 if (MessageBox.Show("Bạn có chắc chắn muốn xóa quan hệ " + txtTenQuanHe.Text + " không?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     id = Convert.ToInt32(dgvHienThi.CurrentRow.Cells["QuanHeID"].Value.ToString());
+
+                    var nhanVien = context.QuanHeGiaDinh.Count(nv => nv.QuanHeID == id);
+                    if (nhanVien > 0)
+                    {
+                        MessageBox.Show("Không thể xóa quan hệ này vì đang có "+ nhanVien.ToString() +" nhân viên liên quan.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
+
                     QuanHe qh = context.QuanHe.Find(id);
                     if (qh != null)
                     {

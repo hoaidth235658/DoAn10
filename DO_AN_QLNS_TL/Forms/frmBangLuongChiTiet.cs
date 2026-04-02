@@ -204,11 +204,15 @@ namespace DO_AN_QLNS_TL.Forms
         {
             int thang = (int)cboThang.SelectedItem;
             int nam = (int)cboNam.SelectedItem;
-
+            BangLuong bl = context.BangLuong.FirstOrDefault(x => x.Thang == thang && x.Nam == nam);
+            if (bl == null)
+            {
+                MessageBox.Show("Bảng lương không tồn tại", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
             try
             {
                 TinhLuongThang(thang, nam);
-                MessageBox.Show("Tính lương thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Tính lương thành công!", "Thông Báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LogActionThongTin("Tính lương tháng", $"Tháng/Năm: {thang}/{nam}");
                 LoadBangLuong();
 
@@ -216,7 +220,7 @@ namespace DO_AN_QLNS_TL.Forms
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi: " + ex.Message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi: " + ex.Message, "Thông Báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         public void TinhLuongThang(int thang, int nam)

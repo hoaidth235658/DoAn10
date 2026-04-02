@@ -344,7 +344,7 @@
             btnXoa.Size = new Size(29, 24);
             btnXoa.Tag = "Xoa";
             btnXoa.Text = "Xóa";
-            btnXoa.Click += btnSua_Click;
+            btnXoa.Click += btnXoa_Click;
             // 
             // lblXoa
             // 
@@ -415,14 +415,14 @@
             // btnNhapExcel
             // 
             btnNhapExcel.Name = "btnNhapExcel";
-            btnNhapExcel.Size = new Size(176, 26);
+            btnNhapExcel.Size = new Size(224, 26);
             btnNhapExcel.Text = "Nhập file";
             btnNhapExcel.Click += btnNhapExcel_Click;
             // 
             // btnTaiTemplate
             // 
             btnTaiTemplate.Name = "btnTaiTemplate";
-            btnTaiTemplate.Size = new Size(176, 26);
+            btnTaiTemplate.Size = new Size(224, 26);
             btnTaiTemplate.Text = "Tải template";
             btnTaiTemplate.Click += btnTaiTemplate_Click;
             // 

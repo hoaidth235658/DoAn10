@@ -27,11 +27,21 @@ namespace DO_AN_QLNS_TL.Helpers
                     ctrl.BackColor = BackColor;
                     ctrl.ForeColor = ForeColor;
                 }
+               
 
                 if (ctrl is KryptonLabel kl)
                 {
                     kl.StateCommon.ShortText.Color1 = ForeColor;
                     kl.StateCommon.ShortText.Color2 = ForeColor;
+                }
+                if (ctrl is Label lb)
+                {
+                    if(BackColor == Color.FromArgb(45, 45, 48))
+                    {
+                        lb.ForeColor = ForeColor;
+                    }   
+                    
+                    
                 }
 
                 if (ctrl is KryptonRadioButton kr)

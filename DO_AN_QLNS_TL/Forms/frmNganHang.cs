@@ -199,6 +199,14 @@ namespace DO_AN_QLNS_TL.Forms
                 if (MessageBox.Show("Bạn có chắc chắn muốn xóa ngân hàng " + txtTenNganHang.Text + " không?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     id = Convert.ToInt32(dgvHienThi.CurrentRow.Cells["NganHangID"].Value.ToString());
+
+                    var soTaiKhoanLienQuan = context.NhanVien.Where(tk => tk.NganHangID == id).Count();
+                    if (soTaiKhoanLienQuan > 0)
+                    {
+                        MessageBox.Show("Không thể xóa ngân hàng này vì đang có " + soTaiKhoanLienQuan + " nhân viên liên quan.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
+
                     NganHang nh = context.NganHang.Find(id);
                     if (nh != null)
                     {

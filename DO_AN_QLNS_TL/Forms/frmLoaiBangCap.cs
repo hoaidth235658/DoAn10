@@ -180,6 +180,14 @@ namespace DO_AN_QLNS_TL.Forms
                 if (MessageBox.Show("Bạn có chắc chắn muốn xóa loại bằng cấp " + txtTenLoaiBangCap.Text + " không?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     id = Convert.ToInt32(dgvHienThi.CurrentRow.Cells["LoaiBangCapID"].Value.ToString());
+
+                    var soLuongNhanVien = context.TrinhDoHocVan.Count(nv => nv.LoaiBangCapID == id);
+                    if (soLuongNhanVien > 0)
+                    {
+                        MessageBox.Show($"Không thể xóa loại bằng cấp này vì đang có {soLuongNhanVien} nhân viên sử dụng.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
+
                     LoaiBangCap lbc = context.LoaiBangCap.Find(id);
                     if (lbc != null)
                     {

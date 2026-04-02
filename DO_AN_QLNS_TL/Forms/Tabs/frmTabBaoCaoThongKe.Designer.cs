@@ -232,7 +232,7 @@
             lblBaoCaoChamCong.Name = "lblBaoCaoChamCong";
             lblBaoCaoChamCong.Size = new Size(173, 23);
             lblBaoCaoChamCong.TabIndex = 3;
-            lblBaoCaoChamCong.Tag = "";
+            lblBaoCaoChamCong.Tag = "lbNavy";
             lblBaoCaoChamCong.Text = "Báo Cáo Chấm Công";
             lblBaoCaoChamCong.TextAlign = ContentAlignment.MiddleCenter;
             // 
@@ -274,7 +274,7 @@
             lblBaoCaoNhanSu.Name = "lblBaoCaoNhanSu";
             lblBaoCaoNhanSu.Size = new Size(148, 23);
             lblBaoCaoNhanSu.TabIndex = 3;
-            lblBaoCaoNhanSu.Tag = "";
+            lblBaoCaoNhanSu.Tag = "lbNavy";
             lblBaoCaoNhanSu.Text = "Báo Cáo Nhân Sự";
             lblBaoCaoNhanSu.TextAlign = ContentAlignment.MiddleCenter;
             // 

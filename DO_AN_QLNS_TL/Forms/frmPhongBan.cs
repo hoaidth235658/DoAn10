@@ -199,6 +199,14 @@ namespace DO_AN_QLNS_TL.Forms
                 if (MessageBox.Show("Bạn có chắc chắn muốn xóa phòng ban " + txtTenPhongBan.Text + " không?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     id = Convert.ToInt32(dgvHienThi.CurrentRow.Cells["PhongBanID"].Value.ToString());
+
+                    var nhanVienLienQuan = context.NhanVien.Count(nv => nv.PhongBanID == id);
+                    if (nhanVienLienQuan > 0)
+                    {
+                        MessageBox.Show("Không thể xóa phòng ban này vì có "+ nhanVienLienQuan.ToString() +" nhân viên đang thuộc phòng ban!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
+
                     PhongBan pb = context.PhongBan.Find(id);
                     if (pb != null)
                     {

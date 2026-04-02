@@ -200,6 +200,14 @@ namespace DO_AN_QLNS_TL.Forms
                 if (MessageBox.Show("Bạn có chắc chắn muốn xóa trường học " + txtTenTruongHoc.Text + " không?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     id = Convert.ToInt32(dgvHienThi.CurrentRow.Cells["TruongHocID"].Value.ToString());
+
+                    var nhanVienLienQuan = context.TrinhDoHocVan.Where(nv => nv.TruongHocID == id).FirstOrDefault();
+                    if (nhanVienLienQuan != null)
+                    {
+                        MessageBox.Show("Không thể xóa trường học này vì có " + nhanVienLienQuan.ToString() + " nhân viên liên quan!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
+
                     TruongHoc th = context.TruongHoc.Find(id);
                     if (th != null)
                     {
