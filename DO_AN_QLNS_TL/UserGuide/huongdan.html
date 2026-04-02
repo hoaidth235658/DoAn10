@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hướng dẫn sử dụng - HRM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, Tahoma, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: rgb(39, 39, 128);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+            border-bottom: 5px solid rgb(239, 107, 72);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+            .header h1 {
+                font-size: 28px;
+                margin-bottom: 8px;
+                font-weight: 700;
+            }
+
+            .header p {
+                font-size: 15px;
+                opacity: 0.9;
+            }
+
+        .main-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            background: white;
+            padding: 0 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            justify-content: center;
+        }
+
+        .main-tab {
+            padding: 16px 22px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #555;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+            .main-tab:hover {
+                color: rgb(39, 39, 128);
+                background: #f0f4f8;
+            }
+
+            .main-tab.active {
+                color: rgb(39, 39, 128);
+                border-bottom-color: rgb(239, 107, 72);
+            }
+
+        .content-container {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .main-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+            .main-content.active {
+                display: block;
+            }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .sub-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e1e5eb;
+            padding-bottom: 15px;
+        }
+
+        .sub-tab {
+            padding: 10px 20px;
+            background: #e9ecef;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: #444;
+        }
+
+            .sub-tab:hover {
+                background: #d3d9e0;
+            }
+
+            .sub-tab.active {
+                background: rgb(39, 39, 128);
+                color: white;
+                box-shadow: 0 4px 8px rgba(39, 39, 128, 0.3);
+            }
+
+        .sub-content {
+            display: none;
+        }
+
+            .sub-content.active {
+                display: block;
+            }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            padding: 25px 30px;
+            border-left: 6px solid rgb(239, 107, 72);
+        }
+
+            .card h3 {
+                color: rgb(39, 39, 128);
+                margin-bottom: 15px;
+                font-size: 22px;
+                border-bottom: 1px dashed #ccc;
+                padding-bottom: 10px;
+            }
+
+            .card p {
+                margin-bottom: 15px;
+                text-align: justify;
+            }
+
+        .shortcut-table {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+            .shortcut-table table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            .shortcut-table th, .shortcut-table td {
+                border: 1px solid #eee;
+                padding: 12px 15px;
+                text-align: left;
+            }
+
+            .shortcut-table th {
+                background: rgb(39, 39, 128);
+                color: white;
+                font-weight: 600;
+            }
+
+            .shortcut-table tr:nth-child(even) {
+                background-color: #f9f9fc;
+            }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: white;
+            color: #666;
+            border-top: 1px solid #e1e5eb;
+            margin-top: 50px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1> HƯỚNG DẪN SỬ DỤNG PHẦN MỀN HRM</h1>
+        <p>Hệ thống Quản lý Nhân sự & Tiền lương (Chấm công doanh nghiêp)</p>
+    </div>
+
+    <div class="main-tabs" id="mainTabs">
+        <div class="main-tab active" data-tab="dashboard"> Tổng quan</div>
+        <div class="main-tab" data-tab="hosonhansu"> Hồ sơ nhân sự</div>
+        <div class="main-tab" data-tab="danhmuc"> Danh mục tổ chức</div>
+        <div class="main-tab" data-tab="chamcong"> Chấm công</div>
+        <div class="main-tab" data-tab="luongthue"> Tiền lương Thuế</div>
+        <div class="main-tab" data-tab="baocao"> Thống kê báo cáo</div>
+        <div class="main-tab" data-tab="hethong"> Hệ thống</div>
+        <div class="main-tab" data-tab="taikhoan"> Tài khoản</div>
+        <div class="main-tab" data-tab="caidat"> Cài đặt</div>
+        <div class="main-tab" data-tab="dangxuat"> Đăng xuất / Đăng nhập</div>
+    </div>
+
+    <div class="content-container">
+
+        <div class="main-content active" id="dashboard-content">
+            <div class="card">
+                <h3> Dashboard – Tổng quan hệ thống</h3>
+                <p>Màn hình chính cung cấp cái nhìn toàn cảnh ngay khi bạn đăng nhập. Tại đây hiển thị các chỉ số cốt lõi như tổng số nhân viên hiện tại, số lượng hợp đồng đang có hiệu lực và thống kê số nhân viên đi làm trong ngày.</p>
+                <p>Giao diện được thiết kế với các biểu đồ trực quan giúp bạn nắm bắt tình hình nhân sự nhanh chóng, đồng thời cung cấp lối tắt để truy cập ngay vào các nghiệp vụ thường dùng nhất.</p>
+            </div>
+            <div class="shortcut-table">
+                <h3 style="color: rgb(39, 39, 128); margin-bottom: 15px;">⌨️ Phím tắt hệ thống</h3>
+                <table>
+                    <tr><th>Chức năng</th><th>Phím tắt</th></tr>
+                    <tr><td>➕ Thêm</td><td>Ctrl + N</td></tr>
+                    <tr><td>✏️ Sửa</td><td>Ctrl + E</td></tr>
+                    <tr><td>❌ Xóa</td><td>Ctrl + D</td></tr>
+                    <tr><td>💾 Lưu</td><td>Ctrl + S</td></tr>
+                    <tr><td>🚫 Hủy</td><td>Ctrl + Z</td></tr>
+                    <tr><td>🚪 Thoát</td><td>Ctrl + Q</td></tr>
+                    <tr><td>📥 Nhập Excel</td><td>Ctrl + I</td></tr>
+                    <tr><td>📤 Xuất Excel</td><td>Ctrl + X</td></tr>
+                    <tr><td>📄 Tải Template</td><td>Ctrl + T</td></tr>
+                    <tr><td>🔍 Tìm kiếm</td><td>Ctrl + Enter</td></tr>
+                    <tr><td>🔄 Hủy tìm kiếm</td><td>Ctrl + R</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="main-content" id="hosonhansu-content">
+            <div class="sub-tabs">
+                <div class="sub-tab active" data-sub="nhanvien">Nhân viên</div>
+                <div class="sub-tab" data-sub="hopdong">Hợp đồng</div>
+                <div class="sub-tab" data-sub="quanhe">Quan hệ gia đình</div>
+                <div class="sub-tab" data-sub="trinhdo">Trình độ học vấn</div>
+                <div class="sub-tab" data-sub="chungchi">Chứng chỉ</div>
+                <div class="sub-tab" data-sub="thongtinnghi">Thông tin nghỉ</div>
+            </div>
+
+            <div id="nhanvien-sub" class="sub-content active">
+                <div class="card">
+                    <h3> Quản lý nhân viên</h3>
+                    <p>Khu vực này giúp bạn quản lý toàn bộ thông tin cá nhân của người lao động. Để tạo mới một nhân viên, bạn nhấn phím tắt Ctrl + N, điền các thông tin cần thiết và nhấn Ctrl + S để lưu lại vào cơ sở dữ liệu.</p>
+                    <p>Khi cần cập nhật thông tin, hãy chọn nhân viên đó và nhấn Ctrl + E để mở chế độ sửa. Nếu nhân viên nghỉ việc hoặc nhập sai và không bị ràng buộc dữ liệu khác, bạn có thể xóa hồ sơ bằng phím Ctrl + D.</p>
+                    <p>Hệ thống hỗ trợ nhập liệu số lượng lớn rất tiện lợi. Bạn nhấn Ctrl + T để tải template mẫu chuẩn về máy, điền dữ liệu vào file Excel, sau đó dùng phím Ctrl + I để nhập toàn bộ danh sách lên phần mềm. Để trích xuất dữ liệu hiện tại ra ngoài, chỉ cần nhấn Ctrl + X.</p>
+                    <p>Chức năng tìm kiếm đa tiêu chí vô cùng mạnh mẽ. Bạn nhập các thông tin cần tìm, kết hợp với các bộ lọc như phòng ban hay trạng thái, sau đó nhấn Ctrl + Enter để nhận kết quả. Để khôi phục lại danh sách ban đầu, nhấn Ctrl + R để hủy tìm kiếm.</p>
+                </div>
+            </div>
+
+            <div id="hopdong-sub" class="sub-content">
+                <div class="card">
+                    <h3> Quản lý hợp đồng</h3>
+                    <p>Nơi theo dõi chi tiết quá trình ký kết hợp đồng lao động của nhân viên. Bạn nhấn Ctrl + N để thêm mới một hợp đồng, điền mức lương, thời hạn và nhấn Ctrl + S để lưu trữ.</p>
+                    <p>Tương tự như nhân sự, bạn hoàn toàn có thể sử dụng các phím Ctrl + E để sửa, Ctrl + D để xóa hợp đồng bị lỗi. Việc quản lý hợp đồng hàng loạt cũng hỗ trợ đầy đủ tính năng xuất Excel (Ctrl + X), nhập Excel (Ctrl + I) và tải template (Ctrl + T).</p>
+                </div>
+            </div>
+
+            <div id="quanhe-sub" class="sub-content">
+                <div class="card">
+                    <h3> Quan hệ gia đình</h3>
+                    <p>Tab này dùng để khai báo thông tin người thân và người phụ thuộc của nhân viên. Dữ liệu tại đây sẽ được liên kết trực tiếp để tính giảm trừ gia cảnh khi quyết toán thuế.</p>
+                    <p>Các thao tác thêm mới (Ctrl + N), sửa chữa (Ctrl + E) và lưu trữ (Ctrl + S) giúp bạn cập nhật nhanh chóng biến động về gia cảnh của từng nhân sự, hỗ trợ tìm kiếm đa tiêu chí chính xác bằng Ctrl + Enter.</p>
+                </div>
+            </div>
+
+            <div id="trinhdo-sub" class="sub-content">
+                <div class="card">
+                    <h3> Trình độ học vấn</h3>
+                    <p>Quản lý hồ sơ năng lực học vấn của nhân sự bao gồm chuyên ngành, trường đào tạo và năm tốt nghiệp. Bạn có thể sử dụng tổ hợp phím xuất/nhập Excel để số hóa hàng loạt bằng cấp của toàn công ty.</p>
+                </div>
+            </div>
+
+            <div id="chungchi-sub" class="sub-content">
+                <div class="card">
+                    <h3> Chứng chỉ</h3>
+                    <p>Cập nhật các chứng chỉ nghề nghiệp, ngoại ngữ hoặc kỹ năng mềm. Hệ thống cho phép thêm (Ctrl + N), lưu (Ctrl + S) và tích hợp công cụ tìm kiếm (Ctrl + Enter) để lọc ra các nhân viên sở hữu loại chứng chỉ cụ thể.</p>
+                </div>
+            </div>
+
+            <div id="thongtinnghi-sub" class="sub-content">
+                <div class="card">
+                    <h3> Thông tin nghỉ</h3>
+                    <p>Ghi nhận và quản lý quỹ phép năm, chi tiết các ngày nghỉ việc riêng hoặc nghỉ ốm đau. Hệ thống cho phép xuất báo cáo chuyên sâu ra Excel (Ctrl + X) để bộ phận nhân sự dễ dàng đối chiếu vào cuối tháng.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content" id="danhmuc-content">
+            <div class="sub-tabs">
+                <div class="sub-tab active" data-sub="phongban">Phòng ban & Chức vụ</div>
+                <div class="sub-tab" data-sub="nganhang">Ngân hàng & Khác</div>
+            </div>
+
+            <div id="phongban-sub" class="sub-content active">
+                <div class="card">
+                    <h3> Chức vụ và Phòng ban</h3>
+                    <p>Khu vực này cho phép bạn xây dựng sơ đồ tổ chức của doanh nghiệp. Bạn sử dụng Ctrl + N để thêm các phòng ban mới hoặc các chức danh công việc, sau đó nhấn Ctrl + S để lưu thiết lập.</p>
+                    <p>Để quản lý dữ liệu lớn, hãy dùng Ctrl + T tải template về, khai báo toàn bộ cấu trúc phòng ban rồi nhấn Ctrl + I để nhập nhanh. Bạn cũng có thể dùng Ctrl + Enter để tìm kiếm đa tiêu chí một phòng ban cụ thể.</p>
+                </div>
+            </div>
+
+            <div id="nganhang-sub" class="sub-content">
+                <div class="card">
+                    <h3> Ngân hàng, Trường học, Chuyên ngành</h3>
+                    <p>Quản lý các danh mục phụ trợ như danh sách ngân hàng nhận lương, loại bằng cấp và quan hệ gia đình. Việc thêm (Ctrl + N), sửa (Ctrl + E), xóa (Ctrl + D) linh hoạt giúp chuẩn hóa dữ liệu đầu vào cho toàn hệ thống.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content" id="chamcong-content">
+            <div class="sub-tabs">
+                <div class="sub-tab active" data-sub="bangcong">Bảng công</div>
+                <div class="sub-tab" data-sub="chamcongct">Chấm công & Check-in/out</div>
+                <div class="sub-tab" data-sub="calam">Ca làm</div>
+            </div>
+
+            <div id="bangcong-sub" class="sub-content active">
+                <div class="card">
+                    <h3> Bảng công</h3>
+                    <p>Hệ thống tự động tổng hợp số ngày làm việc, giờ tăng ca dựa trên dữ liệu check-in hàng ngày. Bạn có thể nhấn Ctrl + N để khởi tạo bảng công tháng mới, chỉnh sửa thủ công bằng Ctrl + E và nhấn Ctrl + S để xác nhận.</p>
+                    <p>Bảng công có thể được xuất ra Excel (Ctrl + X) để lưu trữ hoặc chia sẻ cho các bộ phận liên quan kiểm tra trước khi chốt lương.</p>
+                </div>
+            </div>
+
+            <div id="chamcongct-sub" class="sub-content">
+                <div class="card">
+                    <h3> Chấm công chi tiết</h3>
+                    <p>Theo dõi thời gian ra vào ca thực tế của từng cá nhân. Nhân viên có thể thực hiện check-in/check-out trực tiếp trên hệ thống. Quản trị viên có thể dùng Ctrl + I để lấy dữ liệu từ máy chấm công vân tay bên ngoài đưa vào phần mềm.</p>
+                    <p>Bộ lọc đa tiêu chí (Ctrl + Enter) cho phép bạn tra cứu nhanh chóng lịch sử đi trễ, về sớm của một nhân sự bất kỳ, và nhấn Ctrl + R để làm mới danh sách.</p>
+                </div>
+            </div>
+
+            <div id="calam-sub" class="sub-content">
+                <div class="card">
+                    <h3> Ca làm</h3>
+                    <p>Thiết lập linh hoạt các khung giờ làm việc theo ca sáng, ca chiều, ca đêm. Phím tắt Ctrl + N, Ctrl + S được sử dụng liên tục để định nghĩa và lưu cấu hình ca làm việc cho từng nhóm đối tượng khác nhau.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content" id="luongthue-content">
+            <div class="card">
+                <h3> Bảng lương và Bảng lương chi tiết</h3>
+                <p>Nơi xử lý toàn bộ nghiệp vụ tính toán thu nhập hàng tháng. Hệ thống kết hợp dữ liệu từ hợp đồng, bảng công và các khoản phụ cấp để tự động ra kết quả. Bạn có thể xuất Excel (Ctrl + X) toàn bộ bảng lương để bộ phận kế toán xử lý tiếp.</p>
+                <p>Trong phần chi tiết, bạn sẽ xem được sự cấu thành của lương thực nhận. Chức năng tìm kiếm đa tiêu chí (Ctrl + Enter) giúp lọc ra những nhân sự có mức lương bất thường cần kiểm tra lại.</p>
+            </div>
+            <div class="card">
+                <h3> Phụ cấp, Khấu trừ, Thưởng và Thuế TNCN</h3>
+                <p>Quản lý các khoản cộng trừ biến động theo từng tháng. Bạn có thể dùng tính năng Tải template (Ctrl + T) và Nhập Excel (Ctrl + I) để cập nhật hàng loạt tiền thưởng lễ tết hoặc tiền tạm ứng cho hàng trăm nhân viên chỉ với vài cú click.</p>
+                <p>Thuế thu nhập cá nhân được phần mềm tính toán hoàn toàn tự động dựa trên biểu thuế lũy tiến từng phần, tự động cấn trừ các khoản người phụ thuộc đã được khai báo ở phần hồ sơ.</p>
+            </div>
+        </div>
+
+        <div class="main-content" id="baocao-content">
+            <div class="card">
+                <h3>Hệ thống báo cáo nhân sự và tiền lương</h3>
+                <p>Cung cấp đầy đủ các mẫu báo cáo chuẩn mực bao gồm: báo cáo nhân sự, báo cáo chấm công, báo cáo bảng lương và các biểu đồ thống kê chuyên sâu về chi phí hợp đồng.</p>
+                <p>Bạn chỉ cần chọn loại báo cáo, thiết lập các tiêu chí thời gian hoặc phòng ban (Ctrl + Enter), hệ thống sẽ lập tức hiển thị số liệu. Tất cả báo cáo đều có thể xuất file Excel (Ctrl + X) nhanh chóng để phục vụ các cuộc họp định kỳ.</p>
+                <p>Riêng với phiếu lương cá nhân, hệ thống hỗ trợ định dạng in ấn rõ ràng, minh bạch từng khoản thu nhập và khấu trừ để gửi trực tiếp cho người lao động.</p>
+            </div>
+        </div>
+
+        <div class="main-content" id="hethong-content">
+            <div class="card">
+                <h3>Quản lý hệ thống và Mật khẩu</h3>
+                <p>Khu vực cấu hình cốt lõi của phần mềm. Điểm nổi bật nhất là hệ thống mật khẩu được mã hóa một chiều bảo mật tuyệt đối. Chúng tôi chỉ dùng BCrypt cho việc lưu trữ mật khẩu, đảm bảo không một ai, kể cả quản trị viên cấp cao nhất, có thể đọc được mật khẩu gốc của người dùng.</p>
+                <p>Các chức năng phần mềm được định nghĩa rõ ràng. Việc phân quyền truy cập, ghi chép nhật ký thao tác (log) được giám sát chặt chẽ. Bạn có thể dùng tính năng tìm kiếm (Ctrl + Enter) để tra cứu xem ai đã thực hiện lệnh xóa dữ liệu vào thời điểm nào.</p>
+            </div>
+        </div>
+
+        <div class="main-content" id="taikhoan-content">
+            <div class="card">
+                <h3>Quản trị Tài khoản và Nhóm quyền</h3>
+                <p>Cho phép bạn cấp phát tài khoản sử dụng phần mềm cho các nhân viên mới. Bạn nhấn Ctrl + N để tạo tài khoản, gán họ vào các nhóm quyền phù hợp như Admin, Nhân sự hay Kế toán, sau đó nhấn Ctrl + S để lưu.</p>
+                <p>Nhóm quyền quyết định việc người dùng đó được phép nhìn thấy và thao tác trên những dữ liệu nào. Nếu cần điều chỉnh, bạn chọn tài khoản và nhấn Ctrl + E để chỉnh sửa nhanh chóng.</p>
+            </div>
+        </div>
+
+        <div class="main-content" id="caidat-content">
+            <div class="card">
+                <h3>Cá nhân hóa giao diện</h3>
+                <p>Hệ thống cho phép mỗi người dùng tự do cá nhân hóa không gian làm việc của mình. Bạn có thể dễ dàng chuyển đổi qua lại giữa 3 phông chữ tiêu chuẩn là Segoe UI, Arial và Tahoma.</p>
+                <p>Bên cạnh đó, hệ thống hỗ trợ các chế độ Theme đa dạng bao gồm chế độ Mặc định (màu xanh cam chủ đạo), chế độ Sáng (trắng sạch sẽ) và chế độ Tối (Dark mode bảo vệ mắt). Mọi thay đổi đều được lưu lại cho riêng tài khoản của bạn.</p>
+            </div>
+        </div>
+
+        <div class="main-content" id="dangxuat-content">
+            <div class="card">
+                <h3>Quản lý phiên làm việc</h3>
+                <p>Quy trình đăng nhập được thiết kế đơn giản nhưng an toàn. Trong trường hợp quên mật khẩu, người dùng chỉ cần chọn chức năng khôi phục và nhập email. Một mật khẩu tạm thời sẽ được gửi trả về mail và chỉ có hiệu lực đúng trong vòng 15 phút.</p>
+                <p>Sau khi truy cập thành công bằng mật khẩu tạm, hệ thống sẽ bắt buộc người dùng cập nhật lại mật khẩu mới được mã hóa BCrypt ngay lập tức. Để kết thúc công việc an toàn, bạn nhấn Ctrl + Q hoặc chọn nút Đăng xuất để thoát hoàn toàn khỏi hệ thống.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Phần mềm Quản lý Nhân sự – Tiền lương. Hỗ trợ kỹ thuật: hoai_dth235658@student.agu.edu.vn</p>
+    </footer>
+
+    <script>
+        const mainTabs = document.querySelectorAll('.main-tab');
+        const mainContents = document.querySelectorAll('.main-content');
+
+        mainTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                mainTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                mainContents.forEach(content => content.classList.remove('active'));
+                document.getElementById(`${tabId}-content`).classList.add('active');
+            });
+        });
+
+        function initSubTabs(parentId) {
+            const container = document.getElementById(parentId);
+            if (!container) return;
+            const subTabs = container.querySelectorAll('.sub-tab');
+            const subContents = container.querySelectorAll('.sub-content');
+
+            subTabs.forEach(sub => {
+                sub.addEventListener('click', () => {
+                    const subId = sub.getAttribute('data-sub');
+                    subTabs.forEach(s => s.classList.remove('active'));
+                    sub.classList.add('active');
+
+                    subContents.forEach(sc => sc.classList.remove('active'));
+                    const target = container.querySelector(`#${subId}-sub`);
+                    if (target) target.classList.add('active');
+                });
+            });
+        }
+
+        initSubTabs('hosonhansu-content');
+        initSubTabs('danhmuc-content');
+        initSubTabs('chamcong-content');
+    </script>
+</body>
+</html>

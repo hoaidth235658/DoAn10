@@ -1,0 +1,541 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="iconBangCong" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\iconBangCong.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="phân quyền" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\phân quyền.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="sửa" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\sửa.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="bảng lương'" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\bảng lương'.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="nền cam" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\nền cam.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="bảng công" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\bảng công.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icoTrinhDo" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icoTrinhDo.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="thống kê lương" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\thống kê lương.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon bảng công" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon bảng công.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="danh mục tổ chức" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\danh mục tổ chức.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="duye" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\duye.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ổ khóa xanh" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ổ khóa xanh.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon Nhân viên" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon Nhân viên.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="xoay ảnh" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\xoay ảnh.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon lại" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon lại.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="không được xem" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\không được xem.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="anh_the" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\anh_the.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="chấm công 1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\chấm công 1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="bảng coogn 1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\bảng coogn 1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="nhóm quyên" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\nhóm quyên.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon qua" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon qua.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="lương1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\lương1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Quản lý nhân sự" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Quản lý nhân sự.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="xóa tìm kiếm" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\xóa tìm kiếm.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="thjoongs kê" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\thjoongs kê.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="mật khẩu" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\mật khẩu.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon phòng ban" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon phòng ban.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon lọc" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon lọc.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="phụ caáp" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\phụ caáp.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="cìa khóa1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\cìa khóa1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="duyệt" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\duyệt.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon lưu" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon lưu.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="bảng công1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\bảng công1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="thế" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\thế.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="cơ caais" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\cơ caais.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="iconDangXuat" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\iconDangXuat.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="bảng lương icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\bảng lương icon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="iconkhoa" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\iconkhoa.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="iconChamCong" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\iconChamCong.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="bảng lương ico" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\bảng lương ico.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="huonwhs dẫn" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\huonwhs dẫn.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="quên mật khẩu" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\quên mật khẩu.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="login" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\login.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="in" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\in.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="iconDoiMatKhau" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\iconDoiMatKhau.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="nền đăng nhập" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\nền đăng nhập.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="xóa" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\xóa.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="iconRessetMatKhau" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\iconRessetMatKhau.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="load" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\load.gif;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="hệ thống" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\hệ thống.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="khấu trừu ico" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\khấu trừu ico.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="chấm công1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\chấm công1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon bảngglươnggg" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon bảngglươnggg.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon hủy" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon hủy.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="uer sanh" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\uer sanh.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="được xem" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\được xem.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon back up" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon back up.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="taikhoan ico" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\taikhoan ico.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="NHẬT KÝ" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\NHẬT KÝ.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="cơ cấu" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\cơ cấu.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="chấm côn" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\chấm côn.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="thống kê hợp đồng" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\thống kê hợp đồng.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon nhân sự" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon nhân sự.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon bảngglương" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon bảngglương.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="dash" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\dash.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ca làm 1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ca làm 1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="trường học" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\trường học.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="iconCaiDat" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\iconCaiDat.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="xuất icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\xuất icon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="chấm công" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\chấm công.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="iconHuongDan" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\iconHuongDan.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="iconThongKe" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\iconThongKe.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="iconCaiDat1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\iconCaiDat1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="xuatico" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\xuatico.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="báo cáo lương" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\báo cáo lương.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="check out icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\check out icon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icondashboard" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icondashboard.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="nhập icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\nhập icon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="iconLoaiBang" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\iconLoaiBang.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="iconBang" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\iconBang.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="cancel" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\cancel.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="mật khẩu hệ thống" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\mật khẩu hệ thống.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="iconThongKe1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\iconThongKe1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="xem" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\xem.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="tiền lương" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\tiền lương.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="lương" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\lương.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Thông tin nghỉ" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Thông tin nghỉ.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="zoomout" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\zoomout.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon tính lương" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon tính lương.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon bảngglươngggG" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon bảngglươngggG.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon thêm" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon thêm.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="thống kê thưởng khấu trừ" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\thống kê thưởng khấu trừ.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icoChungChi" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icoChungChi.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="checkin icon mini" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\checkin icon mini.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="báo cáo chấm công" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\báo cáo chấm công.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="iconChuyenNgang" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\iconChuyenNgang.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="sign out" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\sign out.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="chức vụ" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\chức vụ.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="iconĐổi ảnh" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\iconĐổi ảnh.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="quan hệ icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\quan hệ icon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="checkincheckout" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\checkincheckout.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Ngân hàng" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Ngân hàng.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="check out mini size" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\check out mini size.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="danh mục tôt chức" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\danh mục tôt chức.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon tìm kiếm" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon tìm kiếm.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Bảng lương" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Bảng lương.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon thoát" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon thoát.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ca làm" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ca làm.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Hợp đồng" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Hợp đồng.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="iconHeThong" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\iconHeThong.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="iconHuongDan1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\iconHuongDan1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="thân nhân" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\thân nhân.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="cìa khóa" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\cìa khóa.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="trình độ" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\trình độ.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="phiếu lương cá nhân" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\phiếu lương cá nhân.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ký hợp đồng" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ký hợp đồng.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="thương" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\thương.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="tài khaonr" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\tài khaonr.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="thống kê nhân sự" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\thống kê nhân sự.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="NHẬT KUS" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\NHẬT KUS.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="xem1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\xem1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="phụ cấp hợp đồng" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\phụ cấp hợp đồng.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="khấu trừ" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\khấu trừ.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="iconTaiKhoan" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\iconTaiKhoan.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="báo cáo nhân sự" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\báo cáo nhân sự.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="User" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\User.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="bảng lương chi tiết" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\bảng lương chi tiết.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="checkin icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\checkin icon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon Cài đạt" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon Cài đạt.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Ngân hàng1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Ngân hàng1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="iconkhoa1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\iconkhoa1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="nahan viên" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\nahan viên.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Tài khoản" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Tài khoản.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="fontthem" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\fontthem.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="đăng xuất'" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\đăng xuất'.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Loadinggif" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Loadinggif.gif;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icon bảngglươngg" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icon bảngglươngg.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="zoomin icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\zoomin icon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="danh mục tổchức" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\danh mục tổchức.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="sao lưu" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\sao lưu.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+</root>

@@ -1,0 +1,14 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace DO_AN_QLNS_TL.Data
+{
+    public class MatKhauHeThong
+    {
+        public int ID { get; set; }
+        public string MatKhau { get; set; }
+    }
+}
