@@ -113,14 +113,14 @@ namespace DO_AN_QLNS_TL.Forms
                     cc.BangCongID = bangCongID;
 
                     context.ChamCong.Add(cc);
-                    LogActionThongTin("Thêm chấm công", $"Người dùng: {NguoiDungHienTai.TaiKhoanID}, Nhân viênID: {nhanVienID}, Ngày: {ngayCong:dd/MM/yyyy}, Ca: {caLamID}, GioVao: {gioBatDau}, GioRa: {gioKetThuc}, SoGioLam: {soGioLam}");
+                    LogActionCanhBao("Thêm chấm công", $"Người dùng: {NguoiDungHienTai.TaiKhoanID}, Nhân viênID: {nhanVienID}, Ngày: {ngayCong:dd/MM/yyyy}, Ca: {caLamID}, GioVao: {gioBatDau}, GioRa: {gioKetThuc}, SoGioLam: {soGioLam}");
                 }
                 else
                 {
                     chamCong.GioVao = gioBatDau;
                     chamCong.GioRa = gioKetThuc;
                     chamCong.SoGioLam = soGioLam;
-                    LogActionThongTin("Cập nhật chấm công", $"Người dùng: {NguoiDungHienTai.TaiKhoanID}, Nhân viênID: {nhanVienID}, Ngày: {ngayCong:dd/MM/yyyy}, Ca: {caLamID}, GioVao: {gioBatDau}, GioRa: {gioKetThuc}, SoGioLam: {soGioLam}");
+                    LogActionCanhBao("Cập nhật chấm công", $"Người dùng: {NguoiDungHienTai.TaiKhoanID}, Nhân viênID: {nhanVienID}, Ngày: {ngayCong:dd/MM/yyyy}, Ca: {caLamID}, GioVao: {gioBatDau}, GioRa: {gioKetThuc}, SoGioLam: {soGioLam}");
                 }
 
                 context.SaveChanges();

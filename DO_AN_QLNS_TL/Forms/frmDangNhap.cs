@@ -187,6 +187,7 @@ namespace DO_AN_QLNS_TL.Forms
             NguoiDungHienTai.NhanVienID = taiKhoan.NhanVienID;
             NguoiDungHienTai.NhomQuyenID = taiKhoan.NhomQuyenID;
             NguoiDungHienTai.TenDangNhap = taiKhoan.TenDangNhap;
+            NguoiDungHienTai.ThemeType = taiKhoan.ThemeType;
 
             var nv = context.NhanVien.Find(taiKhoan.NhanVienID);
             if (nv != null)

@@ -108,13 +108,19 @@ namespace DO_AN_QLNS_TL.Forms
 
             var model = new PlotModel { Title = "Biến động nhân sự theo tháng" };
 
+            bool laNenToi = NguoiDungHienTai.ThemeType == ThemeType.Toi;
+            OxyColor mainColor = laNenToi ? OxyColors.White : OxyColor.FromRgb(46, 46, 153);
+            OxyColor subColor = laNenToi ? OxyColor.FromRgb(200, 200, 200) : OxyColor.FromRgb(46, 46, 153);
+
             var line = new LineSeries
             {
-                Color = OxyColor.FromRgb(46, 46, 153),
+                Color = laNenToi ? OxyColor.FromRgb(255, 255, 255) : OxyColor.FromRgb(46, 46, 153),
                 MarkerType = MarkerType.Circle,
                 MarkerSize = 4,
                 MarkerFill = OxyColor.FromRgb(239, 107, 72)
             };
+
+            
 
             foreach (var item in data)
             {
@@ -129,7 +135,11 @@ namespace DO_AN_QLNS_TL.Forms
                 Position = AxisPosition.Left,
                 Title = "Số nhân viên",
                 MinimumPadding = 0,
-                AbsoluteMinimum = 0
+                AbsoluteMinimum = 0,
+                AxislineColor = mainColor,
+                TextColor = mainColor,
+                TitleColor = mainColor,
+                TicklineColor = mainColor
             });
 
             // trục X
@@ -139,13 +149,23 @@ namespace DO_AN_QLNS_TL.Forms
                 Title = "Tháng",
                 Minimum = 1,
                 Maximum = 12,
-                MajorStep = 1
+                MajorStep = 1,
+                AxislineColor = mainColor,
+                TextColor = mainColor,
+                TitleColor = mainColor,
+                TicklineColor = mainColor
             });
 
             model.PlotAreaBorderColor = OxyColors.Transparent;
-            model.TitleColor = OxyColor.FromRgb(46, 46, 153);
-            model.TextColor = OxyColor.FromRgb(55, 65, 81);
+            if (!laNenToi)
+                model.TitleColor = OxyColor.FromRgb(46, 46, 153);
+            else
+                model.TitleColor = OxyColor.FromRgb(255, 255, 255);
 
+            if (!laNenToi)
+                model.TextColor = OxyColor.FromRgb(46, 46, 153);
+            else
+                model.TextColor = OxyColor.FromRgb(255, 255, 255);
             plotNhanSu.Model = model;
         }
         private void flowLayoutPanelTop_Resize(object sender, EventArgs e)

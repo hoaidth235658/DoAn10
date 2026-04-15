@@ -224,6 +224,7 @@
             btnHuyBo.Name = "btnHuyBo";
             btnHuyBo.Size = new Size(29, 24);
             btnHuyBo.Text = "Hủy bỏ";
+            btnHuyBo.Click += btnHuyBo_Click;
             // 
             // lblThoat
             // 

@@ -527,6 +527,11 @@ namespace DO_AN_QLNS_TL.Forms
             if (e.RowIndex < 0 || e.ColumnIndex < 0)
                 return;
 
+            if(!phanQuyenHelper.CoQuyen(context, "CHAMCONG", "Them"))
+            {
+                return;
+            }
+
             string colName = dgvHienThi.Columns[e.ColumnIndex].Name;
 
             if (!colName.StartsWith("D"))
@@ -806,87 +811,106 @@ namespace DO_AN_QLNS_TL.Forms
 
         private void btnXuatExcel_Click(object sender, EventArgs e)
         {
+            // Lấy tháng, năm từ combobox 
+            if (cboThang.SelectedItem == null || cboNam.SelectedItem == null)
+            {
+                MessageBox.Show("Vui lòng chọn tháng/năm trước khi xuất!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            int thang = Convert.ToInt32(cboThang.SelectedItem);
+            int nam = Convert.ToInt32(cboNam.SelectedItem);
+            int soNgay = DateTime.DaysInMonth(nam, thang);
+            var tuNgay = new DateTime(nam, thang, 1);
+            var denNgay = new DateTime(nam, thang, soNgay);
+
             SaveFileDialog save = new SaveFileDialog();
             save.Filter = "Excel|*.xlsx";
-            save.FileName = "BangChamCong_" + DateTime.Now.ToString("yyyy_MM") + ".xlsx";
+            save.FileName = "BangChamCong_" + nam + "_" + thang.ToString("00") + ".xlsx";
 
             if (save.ShowDialog() != DialogResult.OK) return;
 
             try
             {
-                int thang = DateTime.Now.Month;
-                int nam = DateTime.Now.Year;
-                int soNgay = DateTime.DaysInMonth(nam, thang);
-
                 using (XLWorkbook wb = new XLWorkbook())
                 {
                     var ws = wb.Worksheets.Add("ChamCong");
 
-                    int col = 4;
+                    // Lấy scope
+                    Scope scope = phanQuyenHelper.GetScope(context, "CHAMCONG");
+                    NhanVien nvHienTai = null;
+                    if (NguoiDungHienTai.NhanVienID != null)
+                    {
+                        nvHienTai = context.NhanVien.FirstOrDefault(x => x.ID == NguoiDungHienTai.NhanVienID);
+                    }
 
-                    // Header cố định
+                    // Danh sách nhân viên từ hợp đồng hợp lệ
+                    var nvTheoHopDong = context.HopDong
+                        .Where(hd =>
+                            (hd.TrangThai == TrangThaiHopDong.DaKy || hd.TrangThai == TrangThaiHopDong.HetHan) &&
+                            hd.NgayBatDau <= denNgay &&
+                            (hd.NgayKetThuc == null || hd.NgayKetThuc >= tuNgay))
+                        .Select(hd => hd.NhanVien)
+                        .Distinct();
+
+                    // Danh sách nhân viên từ chấm công thực tế
+                    var nvTheoChamCong = context.ChamCong
+                        .Where(cc => cc.NgayCong >= tuNgay && cc.NgayCong <= denNgay)
+                        .Select(cc => cc.NhanVien)
+                        .Distinct();
+
+                    // Áp dụng scope
+                    if (scope == Scope.PHONGBAN && nvHienTai?.PhongBanID != null)
+                    {
+                        int phongBanID = nvHienTai.PhongBanID;
+                        nvTheoHopDong = nvTheoHopDong.Where(nv => nv.PhongBanID == phongBanID);
+                        nvTheoChamCong = nvTheoChamCong.Where(nv => nv.PhongBanID == phongBanID);
+                    }
+                    else if (scope == Scope.CANHAN && NguoiDungHienTai.NhanVienID != null)
+                    {
+                        int nvID = NguoiDungHienTai.NhanVienID.Value;
+                        nvTheoHopDong = nvTheoHopDong.Where(nv => nv.ID == nvID);
+                        nvTheoChamCong = nvTheoChamCong.Where(nv => nv.ID == nvID);
+                    }
+                    else if (scope == Scope.NONE)
+                    {
+                        nvTheoHopDong = nvTheoHopDong.Where(nv => false);
+                        nvTheoChamCong = nvTheoChamCong.Where(nv => false);
+                    }
+
+                    var nhanVien = nvTheoHopDong.Union(nvTheoChamCong).Distinct().ToList();
+
+                    // Tạo header Excel
+                    int col = 4;
                     ws.Cell(1, 1).Value = "STT";
                     ws.Cell(1, 2).Value = "Mã nhân viên";
                     ws.Cell(1, 3).Value = "Họ và tên";
-
                     ws.Range(1, 1, 2, 1).Merge();
                     ws.Range(1, 2, 2, 2).Merge();
                     ws.Range(1, 3, 2, 3).Merge();
 
-                    // Header ngày
                     for (int day = 1; day <= soNgay; day++)
                     {
                         DateTime ngay = new DateTime(nam, thang, day);
                         string ngaychuoi = ngay.ToString("dd/MM/yyyy");
                         string thu = ngay.ToString("dddd", new CultureInfo("vi-VN"));
-
                         ws.Cell(1, col).Value = ngaychuoi + "\n" + thu;
-
                         ws.Range(1, col, 1, col + 2).Merge();
-
                         ws.Cell(2, col).Value = "Sáng";
                         ws.Cell(2, col + 1).Value = "Chiều";
                         ws.Cell(2, col + 2).Value = "Tối";
-
                         col += 3;
                     }
-
                     ws.Cell(1, col).Value = "Tổng giờ";
                     ws.Range(1, col, 2, col).Merge();
-
                     ws.Cell(1, col + 1).Value = "OT";
                     ws.Range(1, col + 1, 2, col + 1).Merge();
 
-                    // Format header
-                    ws.Range(1, 1, 2, col - 1).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
-                    ws.Range(1, 1, 2, col - 1).Style.Font.Bold = true;
+                    ws.Range(1, 1, 2, col + 1).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                    ws.Range(1, 1, 2, col + 1).Style.Font.Bold = true;
 
-                    var tuNgay = new DateTime(nam, thang, 1);
-                    var denNgay = new DateTime(nam, thang, soNgay);
-
-                    // NV theo hợp đồng
-                    var nvTheoHopDong = context.HopDong
-                        .Where(hd =>
-                            hd.TrangThai == TrangThaiHopDong.DaKy &&
-                            hd.NgayBatDau <= denNgay &&
-                            (hd.NgayKetThuc == null || hd.NgayKetThuc >= tuNgay))
-                        .Select(hd => hd.NhanVien);
-
-                    // NV theo chấm công
-                    var nvTheoChamCong = context.ChamCong
-                        .Where(cc => cc.NgayCong >= tuNgay && cc.NgayCong <= denNgay)
-                        .Select(cc => cc.NhanVien);
-
-                    // GỘP
-                    var nhanVien = nvTheoHopDong
-                        .Union(nvTheoChamCong)
-                        .Distinct()
-                        .ToList();
-
+                    // --- Đổ dữ liệu ---
                     int row = 3;
                     int stt = 1;
-                    
-
                     foreach (var nv in nhanVien)
                     {
                         double tongGioNhanVien = 0;
@@ -897,7 +921,6 @@ namespace DO_AN_QLNS_TL.Forms
                         ws.Cell(row, 3).Value = nv.HoVaTen;
 
                         col = 4;
-
                         for (int day = 1; day <= soNgay; day++)
                         {
                             DateTime ngay = new DateTime(nam, thang, day);
@@ -916,50 +939,41 @@ namespace DO_AN_QLNS_TL.Forms
                                 if (cc != null)
                                 {
                                     double gio = cc.SoGioLam ?? 0;
-                                    double ot = cc.SoGioOT ?? 0;
-
                                     ws.Cell(row, col).Value = gio;
                                     tongGioNhanVien += gio;
-
                                     tongGioNgay += gio;
                                 }
-
                                 col++;
                             }
+
+                            // Lấy giờ chuẩn ngày từ hợp đồng (mới nhất trước ngày đó)
                             var hopDong = context.HopDong
-                                .Where(hd => hd.NhanVienID == nv.ID)
+                                .Where(hd => hd.NhanVienID == nv.ID &&
+                                            hd.NgayBatDau <= ngay &&
+                                            (hd.NgayKetThuc == null || hd.NgayKetThuc >= ngay) &&
+                                            (hd.TrangThai == TrangThaiHopDong.DaKy || hd.TrangThai == TrangThaiHopDong.HetHan))
                                 .OrderByDescending(hd => hd.NgayBatDau)
                                 .FirstOrDefault();
 
-                            double gioChuanNgay = hopDong.GioCongChuanNgay;
-                            // tính OT theo ngày
+                            double gioChuanNgay = hopDong?.GioCongChuanNgay ?? 0;
                             if (tongGioNgay > gioChuanNgay)
-                            {
                                 tongOTNhanVien += tongGioNgay - gioChuanNgay;
-                            }
                         }
+
                         ws.Cell(row, col).Value = Math.Round(tongGioNhanVien, 2);
                         ws.Cell(row, col + 1).Value = Math.Round(tongOTNhanVien, 2);
                         row++;
                     }
 
+                    // Format chung
                     ws.Columns().AdjustToContents();
-                    // Tự động căn giữa toàn bộ bảng
                     ws.Range(1, 1, row - 1, col + 1).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
                     ws.Range(1, 1, row - 1, col + 1).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
-
-                    // Tự động wrap text cho header ngày
                     ws.Range(1, 4, 1, col + 1).Style.Alignment.WrapText = true;
-
-                    // Tạo viền cho toàn bộ bảng
                     var tableRange = ws.Range(1, 1, row - 1, col + 1);
                     tableRange.Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
                     tableRange.Style.Border.InsideBorder = XLBorderStyleValues.Thin;
-
-                    // Header in đậm
                     ws.Range(1, 1, 2, col + 1).Style.Font.Bold = true;
-
-                    // Chiều cao header
                     ws.Row(1).Height = 30;
                     ws.Row(2).Height = 20;
 

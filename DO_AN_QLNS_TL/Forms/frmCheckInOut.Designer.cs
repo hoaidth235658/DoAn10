@@ -341,6 +341,7 @@
             // 
             // txtTongGioCong
             // 
+            txtTongGioCong.Enabled = false;
             txtTongGioCong.Location = new Point(114, 36);
             txtTongGioCong.Name = "txtTongGioCong";
             txtTongGioCong.Size = new Size(75, 27);
@@ -348,6 +349,7 @@
             // 
             // txtOT
             // 
+            txtOT.Enabled = false;
             txtOT.Location = new Point(250, 36);
             txtOT.Name = "txtOT";
             txtOT.Size = new Size(75, 27);

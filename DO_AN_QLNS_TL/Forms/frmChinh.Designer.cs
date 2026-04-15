@@ -406,6 +406,7 @@
             lblXinChao.Name = "lblXinChao";
             lblXinChao.Size = new Size(69, 23);
             lblXinChao.TabIndex = 2;
+            lblXinChao.Tag = "XinChao";
             lblXinChao.Text = "ADMIN";
             lblXinChao.TextAlign = ContentAlignment.MiddleCenter;
             // 

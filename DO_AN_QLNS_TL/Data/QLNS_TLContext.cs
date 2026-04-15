@@ -42,31 +42,7 @@ namespace DO_AN_QLNS_TL.Data
         public DbSet<NhatKyHeThong> NhatKyHeThong { get; set; }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            ////optionsBuilder.UseSqlServer(ConfigurationManager.ConnectionStrings["QLNS_TLCOnnection"].ConnectionString);
-            //if (!optionsBuilder.IsConfigured)
-            //{
-            //    //string dbFile = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "QLNS_TL.mdf");
-            //    //string conn = $@"Data Source=(LocalDB)\MSSQLLocalDB;
-            //    //                 AttachDbFilename={dbFile};
-            //    //                 Integrated Security=True;
-            //    //                 Connect Timeout=30";
-            //    string appData = Path.Combine(
-            //        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            //        "QLNS_TL"
-            //    );
-            //    Directory.CreateDirectory(appData);
-
-            //    string dbPath = Path.Combine(appData, "QLNS_TL.mdf");
-            //    string conn = $@"
-            //        Data Source=(LocalDB)\MSSQLLocalDB;
-            //        AttachDbFilename={dbPath};
-            //        Integrated Security=True;
-            //        ";
-
-            //    Directory.CreateDirectory(appData);
-
-            //    optionsBuilder.UseSqlServer(conn);
-            //}
+             
             if (!optionsBuilder.IsConfigured)
             {
                 string appData = Path.Combine(
@@ -79,7 +55,6 @@ namespace DO_AN_QLNS_TL.Data
                 string dbPath = Path.Combine(appData, "QLNS_TL.mdf");
                 string logPath = Path.Combine(appData, "QLNS_TL_log.ldf");
 
-                // 🔥 THÊM ĐOẠN NÀY (QUAN TRỌNG NHẤT)
                 if (!File.Exists(dbPath))
                 {
                     string sourceMdf = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Database", "QLNS_TL.mdf");

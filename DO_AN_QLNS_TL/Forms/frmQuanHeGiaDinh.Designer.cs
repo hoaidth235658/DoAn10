@@ -29,8 +29,9 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmQuanHeGiaDinh));
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             lblTenTrinhDo = new Krypton.Toolkit.KryptonLabel();
             splitContainer1 = new SplitContainer();
             grpTimKiem = new GroupBox();
@@ -50,6 +51,8 @@
             kryptonLabel13 = new Krypton.Toolkit.KryptonLabel();
             radNguoiThanID = new Krypton.Toolkit.KryptonRadioButton();
             groupBox2 = new GroupBox();
+            txtQuyetDinhUrl = new Krypton.Toolkit.KryptonTextBox();
+            btnUploadQuyetDinh = new Button();
             dtNgaySinh = new Krypton.Toolkit.KryptonDateTimePicker();
             kryptonLabel8 = new Krypton.Toolkit.KryptonLabel();
             chkLaNguoiPhuThuoc = new Krypton.Toolkit.KryptonCheckBox();
@@ -65,14 +68,6 @@
             kryptonLabel2 = new Krypton.Toolkit.KryptonLabel();
             groupBox5 = new GroupBox();
             dgvHienThi = new Krypton.Toolkit.KryptonDataGridView();
-            QuanHeGiaDinhID = new DataGridViewTextBoxColumn();
-            MaNhanVien = new DataGridViewTextBoxColumn();
-            HoTenNhanVien = new DataGridViewTextBoxColumn();
-            HoTenNguoiThan = new DataGridViewTextBoxColumn();
-            TenQuanHe = new DataGridViewTextBoxColumn();
-            NgaySinh = new DataGridViewTextBoxColumn();
-            SoDienThoai = new DataGridViewTextBoxColumn();
-            LaNguoiPhuThuoc = new DataGridViewCheckBoxColumn();
             groupBox6 = new GroupBox();
             tvQuanHeGiaDinh = new TreeView();
             imageListTree = new ImageList(components);
@@ -108,6 +103,17 @@
             toolStripLabel1 = new ToolStripLabel();
             btnXuatExcel = new ToolStripButton();
             toolStripLabel2 = new ToolStripLabel();
+            errQuyetDinh = new ErrorProvider(components);
+            QuanHeGiaDinhID = new DataGridViewTextBoxColumn();
+            MaNhanVien = new DataGridViewTextBoxColumn();
+            HoTenNhanVien = new DataGridViewTextBoxColumn();
+            HoTenNguoiThan = new DataGridViewTextBoxColumn();
+            TenQuanHe = new DataGridViewTextBoxColumn();
+            NgaySinh = new DataGridViewTextBoxColumn();
+            SoDienThoai = new DataGridViewTextBoxColumn();
+            LaNguoiPhuThuoc = new DataGridViewCheckBoxColumn();
+            URLQuyetDinh = new DataGridViewTextBoxColumn();
+            XemQuyetDinh = new DataGridViewLinkColumn();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
             splitContainer1.Panel2.SuspendLayout();
@@ -137,6 +143,7 @@
             ((System.ComponentModel.ISupportInitialize)errKhongLaNguoiPhuThuoc).BeginInit();
             ((System.ComponentModel.ISupportInitialize)errLocNgaySinh).BeginInit();
             kryptonToolStrip1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)errQuyetDinh).BeginInit();
             SuspendLayout();
             // 
             // lblTenTrinhDo
@@ -331,6 +338,8 @@
             // 
             // groupBox2
             // 
+            groupBox2.Controls.Add(txtQuyetDinhUrl);
+            groupBox2.Controls.Add(btnUploadQuyetDinh);
             groupBox2.Controls.Add(dtNgaySinh);
             groupBox2.Controls.Add(kryptonLabel8);
             groupBox2.Controls.Add(chkLaNguoiPhuThuoc);
@@ -352,6 +361,30 @@
             groupBox2.TabStop = false;
             groupBox2.Tag = "theme";
             groupBox2.Text = "Thông tin quan hệ gia đình";
+            // 
+            // txtQuyetDinhUrl
+            // 
+            txtQuyetDinhUrl.Enabled = false;
+            txtQuyetDinhUrl.Location = new Point(527, 164);
+            txtQuyetDinhUrl.Name = "txtQuyetDinhUrl";
+            txtQuyetDinhUrl.Size = new Size(145, 27);
+            txtQuyetDinhUrl.TabIndex = 12;
+            // 
+            // btnUploadQuyetDinh
+            // 
+            btnUploadQuyetDinh.BackColor = Color.FromArgb(239, 107, 72);
+            btnUploadQuyetDinh.Enabled = false;
+            btnUploadQuyetDinh.FlatAppearance.BorderSize = 0;
+            btnUploadQuyetDinh.FlatStyle = FlatStyle.Flat;
+            btnUploadQuyetDinh.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnUploadQuyetDinh.ForeColor = Color.White;
+            btnUploadQuyetDinh.Location = new Point(353, 164);
+            btnUploadQuyetDinh.Name = "btnUploadQuyetDinh";
+            btnUploadQuyetDinh.Size = new Size(155, 27);
+            btnUploadQuyetDinh.TabIndex = 11;
+            btnUploadQuyetDinh.Text = "Upload quyết định";
+            btnUploadQuyetDinh.UseVisualStyleBackColor = false;
+            btnUploadQuyetDinh.Click += btnUploadQuyetDinh_Click;
             // 
             // dtNgaySinh
             // 
@@ -380,7 +413,7 @@
             chkLaNguoiPhuThuoc.Name = "chkLaNguoiPhuThuoc";
             chkLaNguoiPhuThuoc.Size = new Size(417, 31);
             chkLaNguoiPhuThuoc.TabIndex = 13;
-            chkLaNguoiPhuThuoc.Values.Text = "Là người phụ thuộc (giảm thuế thu nhập cá nhân nếu có)";
+            chkLaNguoiPhuThuoc.Values.Text = "Là người phụ thuộc";
             // 
             // cboQuanHe
             // 
@@ -488,7 +521,7 @@
             dgvHienThi.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvHienThi.BorderStyle = BorderStyle.None;
             dgvHienThi.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvHienThi.Columns.AddRange(new DataGridViewColumn[] { QuanHeGiaDinhID, MaNhanVien, HoTenNhanVien, HoTenNguoiThan, TenQuanHe, NgaySinh, SoDienThoai, LaNguoiPhuThuoc });
+            dgvHienThi.Columns.AddRange(new DataGridViewColumn[] { QuanHeGiaDinhID, MaNhanVien, HoTenNhanVien, HoTenNguoiThan, TenQuanHe, NgaySinh, SoDienThoai, LaNguoiPhuThuoc, URLQuyetDinh, XemQuyetDinh });
             dgvHienThi.Dock = DockStyle.Fill;
             dgvHienThi.Location = new Point(3, 23);
             dgvHienThi.MultiSelect = false;
@@ -506,74 +539,9 @@
             dgvHienThi.StateCommon.HeaderColumn.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center;
             dgvHienThi.StateCommon.HeaderColumn.Content.TextV = Krypton.Toolkit.PaletteRelativeAlign.Center;
             dgvHienThi.TabIndex = 3;
+            dgvHienThi.CellContentClick += dgvHienThi_CellContentClick;
+            dgvHienThi.CellFormatting += dgvHienThi_CellFormatting;
             dgvHienThi.SelectionChanged += dgvHienThi_SelectionChanged;
-            // 
-            // QuanHeGiaDinhID
-            // 
-            QuanHeGiaDinhID.DataPropertyName = "ID";
-            QuanHeGiaDinhID.HeaderText = "ID";
-            QuanHeGiaDinhID.MinimumWidth = 6;
-            QuanHeGiaDinhID.Name = "QuanHeGiaDinhID";
-            QuanHeGiaDinhID.ReadOnly = true;
-            // 
-            // MaNhanVien
-            // 
-            MaNhanVien.DataPropertyName = "MaNhanVien";
-            MaNhanVien.HeaderText = "Mã nhân viên";
-            MaNhanVien.MinimumWidth = 6;
-            MaNhanVien.Name = "MaNhanVien";
-            MaNhanVien.ReadOnly = true;
-            // 
-            // HoTenNhanVien
-            // 
-            HoTenNhanVien.DataPropertyName = "HoTenNhanVien";
-            HoTenNhanVien.HeaderText = "Họ và tên nhân viên";
-            HoTenNhanVien.MinimumWidth = 6;
-            HoTenNhanVien.Name = "HoTenNhanVien";
-            HoTenNhanVien.ReadOnly = true;
-            // 
-            // HoTenNguoiThan
-            // 
-            HoTenNguoiThan.DataPropertyName = "HoTenNguoiThan";
-            HoTenNguoiThan.HeaderText = "Họ tên người thân";
-            HoTenNguoiThan.MinimumWidth = 6;
-            HoTenNguoiThan.Name = "HoTenNguoiThan";
-            HoTenNguoiThan.ReadOnly = true;
-            // 
-            // TenQuanHe
-            // 
-            TenQuanHe.DataPropertyName = "TenQuanHe";
-            TenQuanHe.HeaderText = "Quan hệ";
-            TenQuanHe.MinimumWidth = 6;
-            TenQuanHe.Name = "TenQuanHe";
-            TenQuanHe.ReadOnly = true;
-            // 
-            // NgaySinh
-            // 
-            NgaySinh.DataPropertyName = "NgaySinh";
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.Format = "dd/MM/yyyy";
-            NgaySinh.DefaultCellStyle = dataGridViewCellStyle1;
-            NgaySinh.HeaderText = "Ngày sinh";
-            NgaySinh.MinimumWidth = 6;
-            NgaySinh.Name = "NgaySinh";
-            NgaySinh.ReadOnly = true;
-            // 
-            // SoDienThoai
-            // 
-            SoDienThoai.DataPropertyName = "SoDienThoai";
-            SoDienThoai.HeaderText = "Số điện thoại";
-            SoDienThoai.MinimumWidth = 6;
-            SoDienThoai.Name = "SoDienThoai";
-            SoDienThoai.ReadOnly = true;
-            // 
-            // LaNguoiPhuThuoc
-            // 
-            LaNguoiPhuThuoc.DataPropertyName = "LaNguoiPhuThuoc";
-            LaNguoiPhuThuoc.HeaderText = "Người phụ thuộc";
-            LaNguoiPhuThuoc.MinimumWidth = 6;
-            LaNguoiPhuThuoc.Name = "LaNguoiPhuThuoc";
-            LaNguoiPhuThuoc.ReadOnly = true;
             // 
             // groupBox6
             // 
@@ -831,6 +799,98 @@
             toolStripLabel2.Tag = "Khac";
             toolStripLabel2.Text = "Xuất Excel";
             // 
+            // errQuyetDinh
+            // 
+            errQuyetDinh.ContainerControl = this;
+            // 
+            // QuanHeGiaDinhID
+            // 
+            QuanHeGiaDinhID.DataPropertyName = "ID";
+            QuanHeGiaDinhID.HeaderText = "ID";
+            QuanHeGiaDinhID.MinimumWidth = 6;
+            QuanHeGiaDinhID.Name = "QuanHeGiaDinhID";
+            QuanHeGiaDinhID.ReadOnly = true;
+            // 
+            // MaNhanVien
+            // 
+            MaNhanVien.DataPropertyName = "MaNhanVien";
+            MaNhanVien.HeaderText = "Mã nhân viên";
+            MaNhanVien.MinimumWidth = 6;
+            MaNhanVien.Name = "MaNhanVien";
+            MaNhanVien.ReadOnly = true;
+            // 
+            // HoTenNhanVien
+            // 
+            HoTenNhanVien.DataPropertyName = "HoTenNhanVien";
+            HoTenNhanVien.HeaderText = "Họ và tên nhân viên";
+            HoTenNhanVien.MinimumWidth = 6;
+            HoTenNhanVien.Name = "HoTenNhanVien";
+            HoTenNhanVien.ReadOnly = true;
+            // 
+            // HoTenNguoiThan
+            // 
+            HoTenNguoiThan.DataPropertyName = "HoTenNguoiThan";
+            HoTenNguoiThan.HeaderText = "Họ tên người thân";
+            HoTenNguoiThan.MinimumWidth = 6;
+            HoTenNguoiThan.Name = "HoTenNguoiThan";
+            HoTenNguoiThan.ReadOnly = true;
+            // 
+            // TenQuanHe
+            // 
+            TenQuanHe.DataPropertyName = "TenQuanHe";
+            TenQuanHe.HeaderText = "Quan hệ";
+            TenQuanHe.MinimumWidth = 6;
+            TenQuanHe.Name = "TenQuanHe";
+            TenQuanHe.ReadOnly = true;
+            // 
+            // NgaySinh
+            // 
+            NgaySinh.DataPropertyName = "NgaySinh";
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.Format = "dd/MM/yyyy";
+            NgaySinh.DefaultCellStyle = dataGridViewCellStyle1;
+            NgaySinh.HeaderText = "Ngày sinh";
+            NgaySinh.MinimumWidth = 6;
+            NgaySinh.Name = "NgaySinh";
+            NgaySinh.ReadOnly = true;
+            // 
+            // SoDienThoai
+            // 
+            SoDienThoai.DataPropertyName = "SoDienThoai";
+            SoDienThoai.HeaderText = "Số điện thoại";
+            SoDienThoai.MinimumWidth = 6;
+            SoDienThoai.Name = "SoDienThoai";
+            SoDienThoai.ReadOnly = true;
+            // 
+            // LaNguoiPhuThuoc
+            // 
+            LaNguoiPhuThuoc.DataPropertyName = "LaNguoiPhuThuoc";
+            LaNguoiPhuThuoc.HeaderText = "Người phụ thuộc";
+            LaNguoiPhuThuoc.MinimumWidth = 6;
+            LaNguoiPhuThuoc.Name = "LaNguoiPhuThuoc";
+            LaNguoiPhuThuoc.ReadOnly = true;
+            // 
+            // URLQuyetDinh
+            // 
+            URLQuyetDinh.DataPropertyName = "URLQuyetDinh";
+            URLQuyetDinh.HeaderText = "Quyết định";
+            URLQuyetDinh.MinimumWidth = 6;
+            URLQuyetDinh.Name = "URLQuyetDinh";
+            URLQuyetDinh.ReadOnly = true;
+            URLQuyetDinh.Visible = false;
+            // 
+            // XemQuyetDinh
+            // 
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.Font = new Font("Microsoft Sans Serif", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            XemQuyetDinh.DefaultCellStyle = dataGridViewCellStyle2;
+            XemQuyetDinh.HeaderText = "Quyết định";
+            XemQuyetDinh.LinkBehavior = LinkBehavior.AlwaysUnderline;
+            XemQuyetDinh.LinkColor = Color.FromArgb(39, 39, 128);
+            XemQuyetDinh.MinimumWidth = 6;
+            XemQuyetDinh.Name = "XemQuyetDinh";
+            XemQuyetDinh.ReadOnly = true;
+            // 
             // frmQuanHeGiaDinh
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -877,6 +937,7 @@
             ((System.ComponentModel.ISupportInitialize)errLocNgaySinh).EndInit();
             kryptonToolStrip1.ResumeLayout(false);
             kryptonToolStrip1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)errQuyetDinh).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -951,6 +1012,9 @@
         private ToolStripLabel toolStripLabel1;
         private ToolStripButton btnXuatExcel;
         private ToolStripLabel toolStripLabel2;
+        private Button btnUploadQuyetDinh;
+        private Krypton.Toolkit.KryptonTextBox txtQuyetDinhUrl;
+        private ErrorProvider errQuyetDinh;
         private DataGridViewTextBoxColumn QuanHeGiaDinhID;
         private DataGridViewTextBoxColumn MaNhanVien;
         private DataGridViewTextBoxColumn HoTenNhanVien;
@@ -959,5 +1023,7 @@
         private DataGridViewTextBoxColumn NgaySinh;
         private DataGridViewTextBoxColumn SoDienThoai;
         private DataGridViewCheckBoxColumn LaNguoiPhuThuoc;
+        private DataGridViewTextBoxColumn URLQuyetDinh;
+        private DataGridViewLinkColumn XemQuyetDinh;
     }
 }

@@ -1,6 +1,9 @@
 ﻿using ClosedXML.Excel;
+using CloudinaryDotNet;
+using CloudinaryDotNet.Actions;
 using DO_AN_QLNS_TL.Data;
 using DO_AN_QLNS_TL.Helpers;
+using DocumentFormat.OpenXml.InkML;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -12,6 +15,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Configuration;
 
 namespace DO_AN_QLNS_TL.Forms
 {
@@ -22,6 +26,7 @@ namespace DO_AN_QLNS_TL.Forms
         int id;
 
         private bool dangDongBo = false;
+        private string? temporaryUploadedUrl = null;
 
         BindingSource bindingSource = new BindingSource();
         public void HandleKeyDown(KeyEventArgs e)
@@ -97,6 +102,7 @@ namespace DO_AN_QLNS_TL.Forms
             txtSoDienThoai.Enabled = giaTri;
             txtHoTenNguoiThan.Enabled = giaTri;
             chkLaNguoiPhuThuoc.Enabled = giaTri;
+            btnUploadQuyetDinh.Enabled = giaTri;
 
             grpTimKiem.Enabled = !giaTri;
             btnThem.Enabled = !giaTri;
@@ -167,6 +173,7 @@ namespace DO_AN_QLNS_TL.Forms
                 NhanVienID = t.NhanVienID,
                 HoTenNhanVien = t.NhanVien.HoVaTen,
                 MaNhanVien = t.NhanVien.MaNhanVien,
+                UrlQuyetDinh = t.UrlQuyetDinh,
                 QuanHeID = t.QuanHeID,
                 TenQuanHe = t.QuanHe.TenQuanHe
             }).ToList();
@@ -187,6 +194,9 @@ namespace DO_AN_QLNS_TL.Forms
 
             txtHoTenNguoiThan.DataBindings.Clear();
             txtHoTenNguoiThan.DataBindings.Add("Text", bindingSource, "HoTenNguoiThan", false, DataSourceUpdateMode.Never);
+
+            txtQuyetDinhUrl.DataBindings.Clear();
+            txtQuyetDinhUrl.DataBindings.Add("Text", bindingSource, "UrlQuyetDinh", false, DataSourceUpdateMode.Never);
 
             chkLaNguoiPhuThuoc.DataBindings.Clear();
             chkLaNguoiPhuThuoc.DataBindings.Add("Checked", bindingSource, "LaNguoiPhuThuoc", true, DataSourceUpdateMode.Never);
@@ -216,6 +226,7 @@ namespace DO_AN_QLNS_TL.Forms
             // Load TreeView
             LoadTreeQuanHeGiaDinh();
 
+
             // Phân quyền hệ thống
             phanQuyenHelper.ApDungQuyen(this, context, "QUANHEGIADINH");
         }
@@ -230,6 +241,7 @@ namespace DO_AN_QLNS_TL.Forms
             dtNgaySinh.Value = DateTime.Now;
             txtSoDienThoai.Text = "";
             txtHoTenNguoiThan.Text = "";
+            txtQuyetDinhUrl.Text = "";
             chkLaNguoiPhuThuoc.Checked = false;
         }
 
@@ -257,7 +269,7 @@ namespace DO_AN_QLNS_TL.Forms
         {
             return Regex.IsMatch(soDienThoai, @"^\d{10}$");
         }
-        private void btnLuu_Click(object sender, EventArgs e)
+        private async void btnLuu_Click(object sender, EventArgs e)
         {
             bool kiemTra = true;
             if (string.IsNullOrWhiteSpace(cboMaNhanVien.Text))
@@ -311,6 +323,18 @@ namespace DO_AN_QLNS_TL.Forms
                 }
 
             }
+            if (chkCoLaNguoiPhuThuoc.Checked)
+            {
+                if(string.IsNullOrWhiteSpace(txtQuyetDinhUrl.Text))
+                {
+                    errQuyetDinh.SetError(txtQuyetDinhUrl, "Nếu là người phụ thuộc phải có nghị quyết");
+                    kiemTra = false;
+                }
+                else
+                {
+                    errQuyetDinh.Clear();
+                }
+            }
             if (kiemTra)
             {
                 if (xuLyThem)
@@ -322,9 +346,16 @@ namespace DO_AN_QLNS_TL.Forms
                     qhgd.HoTenNguoiThan = txtHoTenNguoiThan.Text;
                     qhgd.NgaySinh = dtNgaySinh.Checked ? dtNgaySinh.Value : (DateTime?)null;
                     qhgd.LaNguoiPhuThuoc = chkLaNguoiPhuThuoc.Checked ? true : false;
+                    qhgd.UrlQuyetDinh = txtQuyetDinhUrl.Text;
                     context.QuanHeGiaDinh.Add(qhgd);
 
                     context.SaveChanges();
+
+                    if (!string.IsNullOrEmpty(temporaryUploadedUrl))
+                    {
+                        temporaryUploadedUrl = null;
+                    }
+
                     LogActionThongTin("Thêm", $"Thêm thân nhân {qhgd.HoTenNguoiThan} cho NV {cboMaNhanVien.Text} - {cboHoVaTen.Text}");
                 }
                 else
@@ -332,6 +363,17 @@ namespace DO_AN_QLNS_TL.Forms
                     QuanHeGiaDinh qhgd = context.QuanHeGiaDinh.Find(id);
                     if (qhgd != null)
                     {
+                        string oldUrl = qhgd.UrlQuyetDinh; // lưu URL cũ
+                        string newUrl = txtQuyetDinhUrl.Text;
+
+                        // Nếu URL thay đổi và URL cũ không rỗng thì xóa file cũ trên cloud
+                        if (oldUrl != newUrl && !string.IsNullOrEmpty(oldUrl))
+                        {
+                            await DeleteFileFromCloudinary(oldUrl);
+                        }
+
+                        // Cập nhật các trường khác...
+                        qhgd.UrlQuyetDinh = newUrl;
                         string oldInfo = $"NV: {cboMaNhanVien.Text}-{cboHoVaTen.Text}, Thân nhân: {qhgd.HoTenNguoiThan}, Ngày sinh: {qhgd.NgaySinh?.ToString("dd/MM/yyyy")}, SDT: {qhgd.SoDienThoai}, Quan hệ: {cboQuanHe.Text}, Là phụ thuộc: {qhgd.LaNguoiPhuThuoc}";
 
                         qhgd.NhanVienID = Convert.ToInt32(cboMaNhanVien.SelectedValue);
@@ -340,19 +382,26 @@ namespace DO_AN_QLNS_TL.Forms
                         qhgd.HoTenNguoiThan = txtHoTenNguoiThan.Text;
                         qhgd.NgaySinh = dtNgaySinh.Checked ? dtNgaySinh.Value : (DateTime?)null;
                         qhgd.LaNguoiPhuThuoc = chkLaNguoiPhuThuoc.Checked ? true : false;
+                        qhgd.UrlQuyetDinh = newUrl;
                         context.QuanHeGiaDinh.Update(qhgd);
 
                         context.SaveChanges();
+
+                        if (!string.IsNullOrEmpty(temporaryUploadedUrl))
+                        {
+                            temporaryUploadedUrl = null;
+                        }
+
                         string newInfo = $"NV: {cboMaNhanVien.Text}-{cboHoVaTen.Text}, Thân nhân: {qhgd.HoTenNguoiThan}, Ngày sinh: {qhgd.NgaySinh?.ToString("dd/MM/yyyy")}, SDT: {qhgd.SoDienThoai}, Quan hệ: {cboQuanHe.Text}, Là phụ thuộc: {qhgd.LaNguoiPhuThuoc}";
                         LogActionThongTin("Sửa quan hệ gia đình", $"{oldInfo} thành {newInfo}");
                     }
-                    
+
                 }
                 frmQuanHeGiaDinh_Load(sender, e);
             }
         }
 
-        private void btnXoa_Click(object sender, EventArgs e)
+        private async void btnXoa_Click(object sender, EventArgs e)
         {
             try
             {
@@ -362,11 +411,15 @@ namespace DO_AN_QLNS_TL.Forms
                     QuanHeGiaDinh qhgd = context.QuanHeGiaDinh.Find(id);
                     if (qhgd != null)
                     {
+                        // Xóa file trên Cloud nếu có
+                        if (!string.IsNullOrEmpty(qhgd.UrlQuyetDinh))
+                        {
+                            await DeleteFileFromCloudinary(qhgd.UrlQuyetDinh);
+                        }
                         context.QuanHeGiaDinh.Remove(qhgd);
                         context.SaveChanges();
                         LogActionThongTin("Xóa", $"Xóa thân nhân {qhgd.HoTenNguoiThan} của NV {cboMaNhanVien.Text} - {cboHoVaTen.Text}");
                     }
-                    
                     frmQuanHeGiaDinh_Load(sender, e);
                 }
             }
@@ -374,15 +427,22 @@ namespace DO_AN_QLNS_TL.Forms
             {
                 MessageBox.Show("Lỗi: " + ex.Message, "Lỗi khi xóa", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-            
+
         }
 
-        private void btnHuyBo_Click(object sender, EventArgs e)
+        private async void btnHuyBo_Click(object sender, EventArgs e)
         {
+            // Nếu đang trong trạng thái thêm/sửa và có URL tạm chưa lưu thì xóa trên cloud
+            if ((xuLyThem || !xuLyThem) && !string.IsNullOrEmpty(temporaryUploadedUrl))
+            {
+                await DeleteFileFromCloudinary(temporaryUploadedUrl);
+                temporaryUploadedUrl = null;
+            }
+
             frmQuanHeGiaDinh_Load(sender, e);
         }
 
-        private void btnThoat_Click(object sender, EventArgs e)
+        private async void btnThoat_Click(object sender, EventArgs e)
         {
             if (MessageBox.Show("Bạn có chắc chắn muốn thoát không?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
@@ -390,8 +450,114 @@ namespace DO_AN_QLNS_TL.Forms
             }
         }
 
+        private async Task<string?> UploadFileToCloudinary(string filePath)
+        {
+            try
+            {
+                // Lấy thông tin từ App.config 
+                string cloudName = ConfigurationManager.AppSettings["CLOUDINARY_CLOUD_NAME"];
+                string apiKey = ConfigurationManager.AppSettings["CLOUDINARY_API_KEY"];
+                string apiSecret = ConfigurationManager.AppSettings["CLOUDINARY_API_SECRET"];
 
+                Account account = new Account(cloudName, apiKey, apiSecret);
+                Cloudinary cloudinary = new Cloudinary(account);
+                cloudinary.Api.Secure = true;
 
+                var uploadParams = new ImageUploadParams()
+                {
+                    File = new FileDescription(filePath),
+                    Folder = "quyet_dinh_phu_thuoc"
+                };
+
+                var uploadResult = await cloudinary.UploadAsync(uploadParams);
+                if (uploadResult.StatusCode == System.Net.HttpStatusCode.OK)
+                {
+                    return uploadResult.SecureUrl.ToString();
+                }
+                else
+                {
+                    MessageBox.Show("Upload thất bại: " + uploadResult.Error.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return null;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi kết nối Cloudinary: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return null;
+            }
+        }
+        private async Task<bool> DeleteFileFromCloudinary(string fileUrl)
+        {
+            if (string.IsNullOrEmpty(fileUrl)) return false;
+            try
+            {
+                // Lấy thông tin từ config
+                string cloudName = ConfigurationManager.AppSettings["CLOUDINARY_CLOUD_NAME"];
+                string apiKey = ConfigurationManager.AppSettings["CLOUDINARY_API_KEY"];
+                string apiSecret = ConfigurationManager.AppSettings["CLOUDINARY_API_SECRET"];
+                Account account = new Account(cloudName, apiKey, apiSecret);
+                Cloudinary cloudinary = new Cloudinary(account);
+                cloudinary.Api.Secure = true;
+
+                // Trích xuất public_id từ URL
+                Uri uri = new Uri(fileUrl);
+                string path = uri.AbsolutePath;
+
+                string uploadMarker = "/upload/";
+                int idx = path.IndexOf(uploadMarker);
+                if (idx >= 0)
+                {
+                    string afterUpload = path.Substring(idx + uploadMarker.Length);
+                    // Bỏ version: có dạng v{number}/, ta tìm '/' đầu tiên
+                    int versionSlash = afterUpload.IndexOf('/');
+                    if (versionSlash >= 0)
+                    {
+                        string publicIdWithExt = afterUpload.Substring(versionSlash + 1);
+                        // Bỏ extension (lấy đến dấu chấm cuối)
+                        int lastDot = publicIdWithExt.LastIndexOf('.');
+                        string publicId = lastDot > 0 ? publicIdWithExt.Substring(0, lastDot) : publicIdWithExt;
+                        var deletionParams = new DeletionParams(publicId);
+                        var result = await cloudinary.DestroyAsync(deletionParams);
+                        return result.Result == "ok";
+                    }
+                }
+                return false;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+        private async void btnUploadQuyetDinh_Click(object sender, EventArgs e)
+        {
+            using (OpenFileDialog openFileDialog = new OpenFileDialog())
+            {
+                openFileDialog.Filter = "Image Files|*.jpg;*.jpeg;*.png|PDF Files|*.pdf|All files|*.*";
+                openFileDialog.Title = "Chọn file quyết định người phụ thuộc";
+
+                if (openFileDialog.ShowDialog() == DialogResult.OK)
+                {
+                    string filePath = openFileDialog.FileName;
+                    btnUploadQuyetDinh.Enabled = false;
+                    btnUploadQuyetDinh.Text = "Đang upload...";
+                    string? url = await UploadFileToCloudinary(filePath);
+                    btnUploadQuyetDinh.Enabled = true;
+                    btnUploadQuyetDinh.Text = "Tải lên quyết định";
+
+                    if (!string.IsNullOrEmpty(url))
+                    {
+                        // Nếu trước đó có file tạm (do upload lần trước chưa lưu), xóa nó đi
+                        if (!string.IsNullOrEmpty(temporaryUploadedUrl))
+                        {
+                            await DeleteFileFromCloudinary(temporaryUploadedUrl);
+                        }
+                        temporaryUploadedUrl = url;
+                        txtQuyetDinhUrl.Text = url;
+                        MessageBox.Show("Upload thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+            }
+        }
         private void cboMaNhanVien_SelectedValueChanged(object sender, EventArgs e)
         {
             if (dangDongBo) return;
@@ -493,7 +659,8 @@ namespace DO_AN_QLNS_TL.Forms
                     TenQuanHe = c.QuanHe.TenQuanHe,
                     SoDienThoai = c.SoDienThoai,
                     NgaySinh = c.NgaySinh,
-                    LaNguoiPhuThuoc = c.LaNguoiPhuThuoc
+                    LaNguoiPhuThuoc = c.LaNguoiPhuThuoc,
+                    UrlQuyetDinh = c.UrlQuyetDinh
                 }).ToList();
 
                 if (list.Count == 0)
@@ -614,6 +781,7 @@ namespace DO_AN_QLNS_TL.Forms
                 cboHoVaTen.SelectedValue = qhgd.NhanVienID;
                 txtHoTenNguoiThan.Text = qhgd.HoTenNguoiThan;
                 txtSoDienThoai.Text = qhgd.SoDienThoai;
+                txtQuyetDinhUrl.Text = qhgd.UrlQuyetDinh;
                 chkLaNguoiPhuThuoc.Checked = qhgd.LaNguoiPhuThuoc;
             }
         }
@@ -742,24 +910,21 @@ namespace DO_AN_QLNS_TL.Forms
                         sheet.Cell(1, 1).Value = "HoTenNguoiThan";
                         sheet.Cell(1, 2).Value = "NgaySinh";
                         sheet.Cell(1, 3).Value = "SoDienThoai";
-                        sheet.Cell(1, 4).Value = "LaNguoiPhuThuoc";
-                        sheet.Cell(1, 5).Value = "QuanHeID";
-                        sheet.Cell(1, 6).Value = "NhanVienID";
+                        sheet.Cell(1, 4).Value = "QuanHeID";
+                        sheet.Cell(1, 5).Value = "NhanVienID";
 
                         // Dữ liệu mẫu
                         sheet.Cell(2, 1).Value = "Phan Thanh Hoài";
                         sheet.Cell(2, 2).Value = "08/12/2005";
                         sheet.Cell(2, 3).Value = "0356639827";
-                        sheet.Cell(2, 4).Value = "True";
+                        sheet.Cell(2, 4).Value = "1";
                         sheet.Cell(2, 5).Value = "1";
-                        sheet.Cell(2, 6).Value = "1";
 
                         sheet.Cell(3, 1).Value = "Trần Văn A";
                         sheet.Cell(3, 2).Value = "05/12/2005";
                         sheet.Cell(3, 3).Value = "0356639828";
-                        sheet.Cell(3, 4).Value = "False";
-                        sheet.Cell(3, 5).Value = "1";
-                        sheet.Cell(3, 6).Value = "2";
+                        sheet.Cell(3, 4).Value = "1";
+                        sheet.Cell(3, 5).Value = "2";
 
                         sheet.Columns().AdjustToContents();
 
@@ -845,5 +1010,59 @@ namespace DO_AN_QLNS_TL.Forms
                     return query.Where(x => false);
             }
         }
+
+        private void dgvHienThi_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            // Chỉ xử lý cột link
+            if (dgvHienThi.Columns[e.ColumnIndex].Name == "XemQuyetDinh")
+            {
+                // Lấy dòng hiện tại
+                var row = dgvHienThi.Rows[e.RowIndex];
+                if (row.DataBoundItem is DanhSachQuanHeGiaDinh item)
+                {
+                    if (!string.IsNullOrEmpty(item.UrlQuyetDinh))
+                    {
+                        // Có URL: hiển thị text link
+                        e.Value = "Xem chi tiết";
+                        e.FormattingApplied = true;
+                    }
+                    else
+                    {
+                        // Không có URL: để trống, không hiển thị link
+                        e.Value = "";
+                        e.FormattingApplied = true;
+                    }
+                }
+            }
+        }
+
+        private void dgvHienThi_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            // Chỉ xử lý khi click vào cột link
+            if (e.RowIndex >= 0 && dgvHienThi.Columns[e.ColumnIndex].Name == "XemQuyetDinh")
+            {
+                var row = dgvHienThi.Rows[e.RowIndex];
+                if (row.DataBoundItem is DanhSachQuanHeGiaDinh item)
+                {
+                    if (!string.IsNullOrEmpty(item.UrlQuyetDinh))
+                    {
+                        // Mở URL trong trình duyệt mặc định
+                        try
+                        {
+                            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+                            {
+                                FileName = item.UrlQuyetDinh,
+                                UseShellExecute = true
+                            });
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageBox.Show("Không thể mở file: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        }
+                    }
+                }
+            }
+        }
+
     }
 }

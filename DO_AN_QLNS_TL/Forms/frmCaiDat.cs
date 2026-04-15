@@ -156,6 +156,7 @@ namespace DO_AN_QLNS_TL.Forms
                 if (tk != null)
                 {
                     tk.ThemeType = ThemeType.Sang;
+                    NguoiDungHienTai.ThemeType = tk.ThemeType;  
                     context.SaveChanges();
                     LogActionThongTin("Thay đổi theme", $"Người dùng: {NguoiDungHienTai.TaiKhoanID}, Theme: {tk.ThemeType}");
                 }
@@ -179,6 +180,7 @@ namespace DO_AN_QLNS_TL.Forms
                 if (tk != null)
                 {
                     tk.ThemeType = ThemeType.Toi;
+                    NguoiDungHienTai.ThemeType = tk.ThemeType;
                     context.SaveChanges();
                     LogActionThongTin("Thay đổi theme", $"Người dùng: {NguoiDungHienTai.TaiKhoanID}, Theme: {tk.ThemeType}");
                 }
@@ -203,6 +205,7 @@ namespace DO_AN_QLNS_TL.Forms
                 if (tk != null)
                 {
                     tk.ThemeType = ThemeType.MacDinh;
+                    NguoiDungHienTai.ThemeType = tk.ThemeType;
                     context.SaveChanges();
                     LogActionThongTin("Thay đổi theme", $"Người dùng: {NguoiDungHienTai.TaiKhoanID}, Theme: {tk.ThemeType}");
                 }

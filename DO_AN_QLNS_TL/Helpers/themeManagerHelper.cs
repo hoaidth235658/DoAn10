@@ -39,9 +39,12 @@ namespace DO_AN_QLNS_TL.Helpers
                     if(BackColor == Color.FromArgb(45, 45, 48))
                     {
                         lb.ForeColor = ForeColor;
-                    }   
-                    
-                    
+                    }
+                    if(BackColor != Color.FromArgb(45, 45, 48) && lb.Tag == "XinChao")
+                    {
+                        lb.ForeColor = Color.FromArgb(39, 39, 128);
+                    }
+
                 }
 
                 if (ctrl is KryptonRadioButton kr)

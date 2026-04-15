@@ -331,7 +331,7 @@ namespace DO_AN_QLNS_TL.Helpers
                         qh.HoTenNguoiThan = r["HoTenNguoiThan"].ToString();
                         qh.NgaySinh = Convert.ToDateTime(r["NgaySinh"]);
                         qh.SoDienThoai = r["SoDienThoai"].ToString();
-                        qh.LaNguoiPhuThuoc = Convert.ToBoolean(r["LaNguoiPhuThuoc"]);
+                        qh.LaNguoiPhuThuoc = false;
 
                         qh.QuanHeID = Convert.ToInt32(r["QuanHeID"]);
                         qh.NhanVienID = Convert.ToInt32(r["NhanVienID"]);

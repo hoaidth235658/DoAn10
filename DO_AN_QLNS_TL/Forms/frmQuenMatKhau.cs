@@ -40,11 +40,166 @@ namespace DO_AN_QLNS_TL.Forms
             string smtpServer = ConfigurationManager.AppSettings["SmtpServer"];
             int smtpPort = int.Parse(ConfigurationManager.AppSettings["SmtpPort"]);
 
+            // (Tuỳ chọn) Lấy tên nhân viên từ database theo email
+            string tenNhanVien = txtMaNhanVien.Text;
+            using (var context = new QLNS_TLContext())
+            {
+                var nv = context.NhanVien.FirstOrDefault(x => x.Email == toEmail);
+                if (nv != null && !string.IsNullOrEmpty(nv.HoVaTen))
+                    tenNhanVien = nv.HoVaTen;
+            }
+
+            string htmlBody = $@"
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <meta charset='UTF-8'>
+                    <title>Khôi phục mật khẩu | QLNS - TL</title>
+                    <style>
+                        * {{
+                            margin: 0;
+                            padding: 0;
+                            box-sizing: border-box;
+                        }}
+                        body {{
+                            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+                            background: #eef2f7;
+                            padding: 20px;
+                        }}
+                        .container {{
+                            max-width: 560px;
+                            margin: 0 auto;
+                            background: #ffffff;
+                            border-radius: 24px;
+                            overflow: hidden;
+                            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.15);
+                        }}
+                        .header {{
+                            background: linear-gradient(135deg, #005099 0%, #FF751F 100%);
+                            padding: 32px 28px;
+                            text-align: center;
+                            color: white;
+                        }}
+                        .header h1 {{
+                            font-size: 28px;
+                            font-weight: 700;
+                            margin: 0 0 8px 0;
+                            letter-spacing: -0.5px;
+                        }}
+                        .header p {{
+                            font-size: 15px;
+                            opacity: 0.9;
+                            margin: 0;
+                        }}
+                        .content {{
+                            padding: 36px 32px 28px 32px;
+                        }}
+                        .greeting {{
+                            font-size: 18px;
+                            font-weight: 600;
+                            color: #1e2a3e;
+                            margin-bottom: 16px;
+                        }}
+                        .message {{
+                            font-size: 15px;
+                            line-height: 1.5;
+                            color: #2c3e4e;
+                            margin-bottom: 24px;
+                        }}
+                        .otp-box {{
+                            background: #f8fafc;
+                            border: 1px solid #e2e8f0;
+                            border-radius: 20px;
+                            padding: 20px;
+                            text-align: center;
+                            margin: 24px 0;
+                        }}
+                        .otp-label {{
+                            font-size: 13px;
+                            text-transform: uppercase;
+                            letter-spacing: 1.5px;
+                            font-weight: 600;
+                            color: #64748b;
+                            margin-bottom: 8px;
+                        }}
+                        .otp-code {{
+                            font-size: 42px;
+                            font-weight: 800;
+                            font-family: 'Courier New', monospace;
+                            letter-spacing: 8px;
+                            color: #FF751F;
+                            background: white;
+                            display: inline-block;
+                            padding: 12px 24px;
+                            border-radius: 60px;
+                            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+                            margin-top: 8px;
+                        }}
+                        .note {{
+                            font-size: 13px;
+                            color: #475569;
+                            border-left: 3px solid #FF751F;
+                            padding-left: 14px;
+                            margin: 20px 0 12px 0;
+                            background: #fef9e8;
+                            border-radius: 8px;
+                            line-height: 1.4;
+                        }}
+                        .footer {{
+                            background: #f1f5f9;
+                            padding: 20px 32px;
+                            text-align: center;
+                            border-top: 1px solid #e2e8f0;
+                            font-size: 12px;
+                            color: #5b6e8c;
+                        }}
+                        .footer a {{
+                            color: #FF751F;
+                            text-decoration: none;
+                        }}
+                        @media (max-width: 500px) {{
+                            .content {{ padding: 28px 20px; }}
+                            .otp-code {{ font-size: 32px; letter-spacing: 4px; }}
+                        }}
+                    </style>
+                </head>
+                <body>
+                    <div class='container'>
+                        <div class='header'>
+                            <h1>QLNS - TL</h1>
+                            <p>Hệ thống quản lý nhân sự & tiền lương</p>
+                        </div>
+                        <div class='content'>
+                            <div class='greeting'>Xin chào {tenNhanVien},</div>
+                            <div class='message'>
+                                Chúng tôi nhận được yêu cầu <strong>cấp mật khẩu tạm thời</strong> cho tài khoản của bạn.
+                                Dưới đây là mật khẩu tạm để bạn đăng nhập hệ thống.
+                            </div>
+                            <div class='otp-box'>
+                                <div class='otp-label'>MẬT KHẨU TẠM THỜI</div>
+                                <div class='otp-code'>{matKhauTam}</div>
+                            </div>
+                            <div class='note'>
+                                Mật khẩu có hiệu lực trong <strong>15 phút</strong>. Vui lòng đăng nhập và đổi mật khẩu ngay sau đó.
+                            </div>
+                            <div class='message' style='margin-top: 8px;'>
+                                Nếu bạn không yêu cầu cấp lại mật khẩu, vui lòng bỏ qua email này. Tài khoản của bạn vẫn an toàn.
+                            </div>
+                        </div>
+                        <div class='footer'>
+                            © {DateTime.Now.Year} QLNS - TL.<br>
+                            Đây là email tự động, vui lòng không phản hồi.
+                        </div>
+                    </div>
+                </body>
+                </html>";
+
             MailMessage message = new MailMessage();
             message.From = new MailAddress(fromEmail);
             message.To.Add(toEmail);
             message.Subject = "Khôi phục mật khẩu - Hệ thống quản lý nhân sự tiền lương";
-            message.Body = $"Mật khẩu tạm của bạn là: {matKhauTam}\nHết hạn sau 15 phút.";
+            message.Body = htmlBody;
+            message.IsBodyHtml = true;  // Quan trọng: báo là nội dung HTML
 
             SmtpClient smtp = new SmtpClient(smtpServer, smtpPort);
             smtp.Credentials = new NetworkCredential(fromEmail, appPassword);

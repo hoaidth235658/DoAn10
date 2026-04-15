@@ -96,8 +96,8 @@ namespace DO_AN_QLNS_TL.Reports
             cboPhongBan.DataSource = list;
             cboPhongBan.DisplayMember = "TenPhongBan";
             cboPhongBan.ValueMember = "ID";
-            if(pbID != -1)
-                cboPhongBan.SelectedValue= pbID;
+            if (pbID != -1)
+                cboPhongBan.SelectedValue = pbID;
             else
                 cboPhongBan.SelectedIndex = pbID;
         }
@@ -312,6 +312,11 @@ namespace DO_AN_QLNS_TL.Reports
                 default:
                     return query.Where(x => false);
             }
+        }
+
+        private void btnHuyBo_Click(object sender, EventArgs e)
+        {
+            frmBaoCaoNhanSu_Load(sender, e);
         }
     }
 }

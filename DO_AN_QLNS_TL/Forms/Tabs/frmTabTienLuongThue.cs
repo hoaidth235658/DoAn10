@@ -132,124 +132,154 @@ namespace DO_AN_QLNS_TL.Forms.Tabs
             lblBangLuong.ForeColor = Color.White;
 
             lblBangLuongChiTiet.BackColor = Color.Transparent;
-            lblBangLuongChiTiet.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblBangLuongChiTiet.ForeColor = Color.Navy;
 
             lblPhuCapHopDong.BackColor = Color.Transparent;
-            lblPhuCapHopDong.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblPhuCapHopDong.ForeColor = Color.Navy;
 
             lblKhauTru.BackColor = Color.Transparent;
-            lblKhauTru.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblKhauTru.ForeColor = Color.Navy;
 
             lblThuong.BackColor = Color.Transparent;
-            lblThuong.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblThuong.ForeColor = Color.Navy;
 
             lblThueTNCN.BackColor = Color.Transparent;
-            lblThueTNCN.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblThueTNCN.ForeColor = Color.Navy;
         }
         private void picBangLuongChiTiet_Click(object sender, EventArgs e)
         {
             _frmChinh.OpenChildForm(new frmBangLuongChiTiet());
             lblBangLuong.BackColor = Color.Transparent;
-            lblBangLuong.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblBangLuong.ForeColor = Color.Navy;
 
             lblBangLuongChiTiet.BackColor = Color.FromArgb(239, 107, 72);
             lblBangLuongChiTiet.ForeColor = Color.White;
 
             lblPhuCapHopDong.BackColor = Color.Transparent;
-            lblPhuCapHopDong.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblPhuCapHopDong.ForeColor = Color.Navy;
 
             lblKhauTru.BackColor = Color.Transparent;
-            lblKhauTru.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblKhauTru.ForeColor = Color.Navy;
 
             lblThuong.BackColor = Color.Transparent;
-            lblThuong.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblThuong.ForeColor = Color.Navy;
 
             lblThueTNCN.BackColor = Color.Transparent;
-            lblThueTNCN.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblThueTNCN.ForeColor = Color.Navy;
         }
         private void picPhuCapHopDong_Click(object sender, EventArgs e)
         {
             _frmChinh.OpenChildForm(new frmPhuCapHopDong());
             lblBangLuong.BackColor = Color.Transparent;
-            lblBangLuong.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblBangLuong.ForeColor = Color.Navy;
 
             lblBangLuongChiTiet.BackColor = Color.Transparent;
-            lblBangLuongChiTiet.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblBangLuongChiTiet.ForeColor = Color.Navy;
 
             lblPhuCapHopDong.BackColor = Color.FromArgb(239, 107, 72);
             lblPhuCapHopDong.ForeColor = Color.White;
 
             lblKhauTru.BackColor = Color.Transparent;
-            lblKhauTru.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblKhauTru.ForeColor = Color.Navy;
 
             lblThuong.BackColor = Color.Transparent;
-            lblThuong.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblThuong.ForeColor = Color.Navy;
 
             lblThueTNCN.BackColor = Color.Transparent;
-            lblThueTNCN.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblThueTNCN.ForeColor = Color.Navy;
         }
 
         private void picKhauTru_Click(object sender, EventArgs e)
         {
             _frmChinh.OpenChildForm(new frmKhauTru());
             lblBangLuong.BackColor = Color.Transparent;
-            lblBangLuong.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblBangLuong.ForeColor = Color.Navy;
 
             lblBangLuongChiTiet.BackColor = Color.Transparent;
-            lblBangLuongChiTiet.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblBangLuongChiTiet.ForeColor = Color.Navy;
 
             lblPhuCapHopDong.BackColor = Color.Transparent;
-            lblPhuCapHopDong.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblPhuCapHopDong.ForeColor = Color.Navy;
 
             lblKhauTru.BackColor = Color.FromArgb(239, 107, 72);
             lblKhauTru.ForeColor = Color.White;
 
             lblThuong.BackColor = Color.Transparent;
-            lblThuong.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblThuong.ForeColor = Color.Navy;
 
             lblThueTNCN.BackColor = Color.Transparent;
-            lblThueTNCN.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblThueTNCN.ForeColor = Color.Navy;
         }
 
         private void picThuong_Click(object sender, EventArgs e)
         {
             _frmChinh.OpenChildForm(new frmThuong());
             lblBangLuong.BackColor = Color.Transparent;
-            lblBangLuong.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblBangLuong.ForeColor = Color.Navy;
 
             lblBangLuongChiTiet.BackColor = Color.Transparent;
-            lblBangLuongChiTiet.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblBangLuongChiTiet.ForeColor = Color.Navy;
 
             lblPhuCapHopDong.BackColor = Color.Transparent;
-            lblPhuCapHopDong.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblPhuCapHopDong.ForeColor = Color.Navy;
 
             lblKhauTru.BackColor = Color.Transparent;
-            lblKhauTru.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblKhauTru.ForeColor = Color.Navy;
 
             lblThuong.BackColor = Color.FromArgb(239, 107, 72);
             lblThuong.ForeColor = Color.White;
 
             lblThueTNCN.BackColor = Color.Transparent;
-            lblThueTNCN.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblThueTNCN.ForeColor = Color.Navy;
         }
 
         private void picThueTNCN_Click(object sender, EventArgs e)
         {
             _frmChinh.OpenChildForm(new frmThueTNCN());
             lblBangLuong.BackColor = Color.Transparent;
-            lblBangLuong.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblBangLuong.ForeColor = Color.Navy;
 
             lblBangLuongChiTiet.BackColor = Color.Transparent;
-            lblBangLuongChiTiet.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblBangLuongChiTiet.ForeColor = Color.Navy;
 
             lblPhuCapHopDong.BackColor = Color.Transparent;
-            lblPhuCapHopDong.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblPhuCapHopDong.ForeColor = Color.Navy;
 
             lblKhauTru.BackColor = Color.Transparent;
-            lblKhauTru.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblKhauTru.ForeColor = Color.Navy;
 
             lblThuong.BackColor = Color.Transparent;
-            lblThuong.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblThuong.ForeColor = Color.Navy;
 
             lblThueTNCN.BackColor = Color.FromArgb(239, 107, 72);
             lblThueTNCN.ForeColor = Color.White;

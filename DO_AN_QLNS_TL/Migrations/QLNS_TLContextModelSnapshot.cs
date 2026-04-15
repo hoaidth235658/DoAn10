@@ -743,6 +743,9 @@ namespace DO_AN_QLNS_TL.Migrations
                     b.Property<string>("SoDienThoai")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("UrlQuyetDinh")
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("ID");
 
                     b.HasIndex("NhanVienID");
@@ -759,6 +762,9 @@ namespace DO_AN_QLNS_TL.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<float>("FontSize")
+                        .HasColumnType("real");
 
                     b.Property<int>("FontType")
                         .HasColumnType("int");

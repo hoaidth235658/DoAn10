@@ -215,13 +215,15 @@ namespace DO_AN_QLNS_TL.Forms
 
         private void btnSua_Click(object sender, EventArgs e)
         {
-            if (dgvHienThi.CurrentRow.Cells["TenDangNhap"].Value.ToString() != "admin")
+            xuLyThem = false;
+            BatTatChucNang(true);
+            id = Convert.ToInt32(dgvHienThi.CurrentRow.Cells["TaiKhoanID"].Value.ToString());
+
+            if (dgvHienThi.CurrentRow.Cells["TenDangNhap"].Value.ToString() == "admin")
             {
-                xuLyThem = false;
-                BatTatChucNang(true);
                 txtTenDangNhap.Enabled = false;
-                id = Convert.ToInt32(dgvHienThi.CurrentRow.Cells["TaiKhoanID"].Value.ToString());
             }
+            
         }
         private bool kiemTraTrungTenDangNhap(string tenDangNhap)
         {

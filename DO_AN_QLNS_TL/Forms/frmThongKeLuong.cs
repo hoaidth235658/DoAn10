@@ -27,7 +27,8 @@ namespace DO_AN_QLNS_TL.Forms
             OxyColor.FromRgb(70, 90, 200),
             OxyColor.FromRgb(239, 107, 72),
             OxyColor.FromRgb(255, 140, 100),
-            OxyColor.FromRgb(120, 120, 120)
+            OxyColor.FromRgb(120, 120, 120),
+            OxyColor.FromRgb(255, 255, 255)
         };
         public frmThongKeLuong()
         {
@@ -72,12 +73,18 @@ namespace DO_AN_QLNS_TL.Forms
                 .OrderBy(x => x.Thang)
                 .ToList();
 
+            bool laNenToi = NguoiDungHienTai.ThemeType == ThemeType.Toi;
+            OxyColor mainColor = laNenToi ? OxyColors.White : OxyColor.FromRgb(46, 46, 153);
+
             var model = new PlotModel { Title = $"Tổng lương năm {nam}" };
 
             var line = new LineSeries
             {
                 Color = colors[0],
-                MarkerType = MarkerType.Circle
+                MarkerType = MarkerType.Circle,
+                MarkerSize = 5,
+                MarkerStroke = laNenToi ? OxyColors.White : colors[0],
+                MarkerFill = colors[1]
             };
 
             foreach (var item in data)
@@ -85,30 +92,36 @@ namespace DO_AN_QLNS_TL.Forms
                 line.Points.Add(new DataPoint(item.Thang, (double)item.TongLuong));
             }
 
-            model.Series.Add(line);
-
-            // Trục x
+            // Trục X
             model.Axes.Add(new LinearAxis
             {
                 Position = AxisPosition.Bottom,
                 Minimum = 1,
                 Maximum = 12,
-                Title = "Tháng"
+                Title = "Tháng",
+                AxislineColor = mainColor,
+                TextColor = mainColor,
+                TicklineColor = mainColor,
+                TitleColor = mainColor
             });
 
             // Trục Y
             model.Axes.Add(new LinearAxis
             {
-                Position = AxisPosition.Left,     
+                Position = AxisPosition.Left,
                 Title = "VNĐ",
-                StringFormat = "#,0 ₫",              
-                TextColor = OxyColor.FromRgb(55, 65, 81)
+                StringFormat = "#,0 ₫",
+                AxislineColor = mainColor,
+                TextColor = mainColor,
+                TicklineColor = mainColor,
+                TitleColor = mainColor
             });
 
             model.PlotAreaBorderColor = OxyColors.Transparent;
-            model.TitleColor = colors[0];
-            model.TextColor = OxyColor.FromRgb(55, 65, 81);
+            model.TitleColor = mainColor;
+            model.TextColor = mainColor;
 
+            model.Series.Add(line);
             plotLuongTheoThang.Model = model;
         }
         private void VeTopLuong(int nam)
@@ -125,13 +138,18 @@ namespace DO_AN_QLNS_TL.Forms
                 .Take(5)
                 .ToList();
 
-            var model = new PlotModel { Title = "Top lương cao" };
+            bool laNenToi = NguoiDungHienTai.ThemeType == ThemeType.Toi;
+            OxyColor mainColor = laNenToi ? OxyColors.White : OxyColor.FromRgb(46, 46, 153);
+
+            var model = new PlotModel { Title = "Top 5 thu nhập cao nhất" };
 
             var bar = new BarSeries
             {
                 LabelPlacement = LabelPlacement.Inside,
                 LabelFormatString = "{0:#,0} ₫",
-                TextColor = OxyColors.White
+                StrokeThickness = 1,
+                StrokeColor = laNenToi ? OxyColors.White : OxyColors.Transparent,
+                TextColor = OxyColors.White 
             };
 
             int i = 0;
@@ -144,17 +162,32 @@ namespace DO_AN_QLNS_TL.Forms
                 });
             }
 
-            model.Series.Add(bar);
-
+            // Trục y 
             model.Axes.Add(new CategoryAxis
             {
                 Position = AxisPosition.Left,
-                ItemsSource = data.Select(x => x.Ten).ToList()
+                ItemsSource = data.Select(x => x.Ten).ToList(),
+                AxislineColor = mainColor,
+                TextColor = mainColor,
+                TicklineColor = mainColor
+            });
+
+            // Trục x
+            model.Axes.Add(new LinearAxis
+            {
+                Position = AxisPosition.Bottom,
+                StringFormat = "#,0 ₫",
+                AxislineColor = mainColor,
+                TextColor = mainColor,
+                TicklineColor = mainColor,
+                TitleColor = mainColor
             });
 
             model.PlotAreaBorderColor = OxyColors.Transparent;
-            model.TitleColor = colors[0];
+            model.TitleColor = mainColor;
+            model.TextColor = mainColor;
 
+            model.Series.Add(bar);
             plotTopLuong.Model = model;
         }
         private void VeCoCauLuong(int nam)
@@ -163,12 +196,24 @@ namespace DO_AN_QLNS_TL.Forms
                 .Where(x => x.NgayTinh.Year == nam)
                 .ToList();
 
+            if (!data.Any()) return;
+
+            bool laNenToi = NguoiDungHienTai.ThemeType == ThemeType.Toi;
+            OxyColor mainColor = laNenToi ? OxyColors.White : OxyColor.FromRgb(46, 46, 153);
             var model = new PlotModel { Title = "Cơ cấu thu nhập" };
 
             var pie = new PieSeries
             {
                 InsideLabelColor = OxyColors.White,
-                StrokeThickness = 0
+                StrokeThickness = 2,
+                Stroke = laNenToi ? OxyColors.White : OxyColors.Transparent,
+                AngleSpan = 360,
+                StartAngle = 0,
+                 
+                InsideLabelFormat = "{1:0}%", 
+                OutsideLabelFormat = "{0}",      
+                TickDistance = 12,             
+                TextColor = mainColor               
             };
 
             pie.Slices.Add(new PieSlice("Lương chính", (double)data.Sum(x => x.LuongChinh)) { Fill = colors[0] });
@@ -179,7 +224,8 @@ namespace DO_AN_QLNS_TL.Forms
             model.Series.Add(pie);
 
             model.PlotAreaBorderColor = OxyColors.Transparent;
-            model.TitleColor = colors[0];
+            model.TitleColor = mainColor;
+            model.TextColor = mainColor;
 
             plotCoCauLuong.Model = model;
         }
@@ -189,9 +235,17 @@ namespace DO_AN_QLNS_TL.Forms
                 .Where(x => x.NgayTinh.Year == nam)
                 .ToList();
 
+            bool laNenToi = NguoiDungHienTai.ThemeType == ThemeType.Toi;
             var model = new PlotModel { Title = "Khấu trừ" };
 
-            var pie = new PieSeries();
+            var pie = new PieSeries
+            {
+                InsideLabelColor = OxyColors.White,
+                StrokeThickness = 2,
+                Stroke = laNenToi ? OxyColors.White : colors[0],
+                AngleSpan = 360,
+                StartAngle = 0
+            };
 
             pie.Slices.Add(new PieSlice("Thuế", (double)data.Sum(x => x.ThueTNCN)) { Fill = colors[2] });
             pie.Slices.Add(new PieSlice("Bảo hiểm", (double)data.Sum(x => x.BaoHiemNhanVien)) { Fill = colors[1] });
@@ -200,7 +254,14 @@ namespace DO_AN_QLNS_TL.Forms
             model.Series.Add(pie);
 
             model.PlotAreaBorderColor = OxyColors.Transparent;
-            model.TitleColor = colors[0];
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                model.TitleColor = colors[0];
+            else
+                model.TitleColor = colors[5];
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                model.TextColor = OxyColor.FromRgb(46, 46, 153);
+            else
+                model.TextColor = OxyColor.FromRgb(255, 255, 255);
 
             plotKhauTru.Model = model;
         }

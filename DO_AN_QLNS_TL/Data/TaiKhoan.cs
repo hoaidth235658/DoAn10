@@ -22,6 +22,7 @@ namespace DO_AN_QLNS_TL.Data
         public int NhomQuyenID { get; set; }
         public FontType FontType { get; set; } = FontType.SegoeUI;
         public ThemeType ThemeType { get; set; } = ThemeType.MacDinh;
+        public float FontSize { get; set; } = 9;
         public virtual NhomQuyen NhomQuyen { get; set; } = null!;
         public virtual NhanVien NhanVien { get; set; } = null!;
         public virtual ObservableCollectionListSource<NhatKyHeThong> NhatKyHeThong { get; } = new();
@@ -42,6 +43,7 @@ namespace DO_AN_QLNS_TL.Data
         public string TenNhomQuyen { get; set; }
         public FontType FontType { get; set; } = FontType.SegoeUI;
         public ThemeType ThemeType { get; set; } = ThemeType.MacDinh;
+        public float FontSize { get; set; } = 9;
         public virtual NhomQuyen NhomQuyen { get; set; } = null!;
         public virtual NhanVien NhanVien { get; set; } = null!;
     }

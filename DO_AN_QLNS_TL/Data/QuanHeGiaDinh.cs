@@ -16,6 +16,7 @@ namespace DO_AN_QLNS_TL.Data
         public bool LaNguoiPhuThuoc { get; set; }
         public int QuanHeID { get; set; }
         public int NhanVienID { get; set; }
+        public string? UrlQuyetDinh { get; set; }
         public virtual NhanVien NhanVien { get; set; } = null!;
         public virtual QuanHe QuanHe { get; set; } = null!;
     }
@@ -32,5 +33,6 @@ namespace DO_AN_QLNS_TL.Data
         public int NhanVienID { get; set; }
         public string MaNhanVien { get; set; }
         public string HoTenNhanVien { get; set; }
+        public string? UrlQuyetDinh { get; set; }
     }
 }

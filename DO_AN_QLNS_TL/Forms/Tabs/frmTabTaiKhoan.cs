@@ -68,14 +68,16 @@ namespace DO_AN_QLNS_TL.Forms.Tabs
             lblTaiKhoan.ForeColor = Color.White;
 
             lblNhomQuyen.BackColor = Color.Transparent;
-            lblNhomQuyen.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblNhomQuyen.ForeColor = Color.Navy;
         }
 
         private void picNhomQuyen_Click(object sender, EventArgs e)
         {
             _frmChinh.OpenChildForm(new frmNhomQuyen());
             lblTaiKhoan.BackColor = Color.Transparent;
-            lblTaiKhoan.ForeColor = Color.Navy;
+            if (NguoiDungHienTai.ThemeType != ThemeType.Toi)
+                lblTaiKhoan.ForeColor = Color.Navy;
 
             lblNhomQuyen.BackColor = Color.FromArgb(239, 107, 72);
             lblNhomQuyen.ForeColor = Color.White;

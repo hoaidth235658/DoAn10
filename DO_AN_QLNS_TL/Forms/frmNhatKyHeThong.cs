@@ -92,10 +92,9 @@ namespace DO_AN_QLNS_TL.Forms
                     LoaiText = enumHelper.GetEnumDescription(x.Loai),
                     ThoiGian = x.ThoiGian,
                     MoTa = x.MoTa,
-                }).ToList();
+                }).OrderByDescending(x => x.ThoiGian).ToList();
 
             dgvHienThi.DataSource = nk;
-
 
             // Phân quyền
             phanQuyenHelper.ApDungQuyen(this, context, "NHATKYHETHONG");
